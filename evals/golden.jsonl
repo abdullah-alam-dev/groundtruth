@@ -1,0 +1,153 @@
+{"id": "q001", "kind": "answerable", "question": "How many paid sick days does each employee get per year?", "relevant_docs": ["northwind/sick-leave"], "facts": ["10 paid sick days"]}
+{"id": "q002", "kind": "answerable", "question": "After how many consecutive days of illness is a doctor's note needed?", "relevant_docs": ["northwind/sick-leave"], "facts": ["3 consecutive sick days"]}
+{"id": "q003", "kind": "answerable", "question": "Can sick days be used to look after an ill child?", "relevant_docs": ["northwind/sick-leave"], "facts": ["care for a sick child"]}
+{"id": "q004", "kind": "answerable", "question": "How many days per week can staff work from home?", "relevant_docs": ["northwind/remote-work"], "facts": ["3 days per week"]}
+{"id": "q005", "kind": "answerable", "question": "During which core hours must employees be reachable?", "relevant_docs": ["northwind/remote-work"], "facts": ["10:00 to 15:00"]}
+{"id": "q006", "kind": "answerable", "question": "How large is the home office stipend for new hybrid employees?", "relevant_docs": ["northwind/remote-work"], "facts": ["$600"]}
+{"id": "q007", "kind": "answerable", "question": "For how long per year can someone work from another country?", "relevant_docs": ["northwind/remote-work"], "facts": ["20 working days"]}
+{"id": "q008", "kind": "answerable", "question": "What is the daily meal allowance on international business trips?", "relevant_docs": ["northwind/expenses"], "facts": ["$70"]}
+{"id": "q009", "kind": "answerable", "question": "Above what amount is a receipt required for an expense?", "relevant_docs": ["northwind/expenses"], "facts": ["$25"]}
+{"id": "q010", "kind": "answerable", "question": "Within how many days must expense reports be submitted?", "relevant_docs": ["northwind/expenses"], "facts": ["30 days"]}
+{"id": "q011", "kind": "answerable", "question": "Which app is used to file expense reports?", "relevant_docs": ["northwind/expenses"], "facts": ["Ledgerly"]}
+{"id": "q012", "kind": "answerable", "question": "What class may employees fly on a seven-hour flight?", "relevant_docs": ["northwind/travel-booking"], "facts": ["Business class"]}
+{"id": "q013", "kind": "answerable", "question": "What is the nightly hotel cap in London?", "relevant_docs": ["northwind/travel-booking"], "facts": ["$320"]}
+{"id": "q014", "kind": "answerable", "question": "Which tool must be used to book flights and hotels?", "relevant_docs": ["northwind/travel-booking"], "facts": ["TripDesk"]}
+{"id": "q015", "kind": "answerable", "question": "When are laptops shipped to new hires?", "relevant_docs": ["northwind/onboarding"], "facts": ["5 business days before"]}
+{"id": "q016", "kind": "answerable", "question": "How soon must new hires finish security awareness training?", "relevant_docs": ["northwind/onboarding"], "facts": ["within 14 days"]}
+{"id": "q017", "kind": "answerable", "question": "What is the minimum length of a passphrase?", "relevant_docs": ["northwind/passwords-and-mfa"], "facts": ["14 characters"]}
+{"id": "q018", "kind": "answerable", "question": "Are SMS codes accepted as a second factor?", "relevant_docs": ["northwind/passwords-and-mfa"], "facts": ["SMS codes are not allowed"]}
+{"id": "q019", "kind": "answerable", "question": "Where should employees report a suspected phishing email?", "relevant_docs": ["northwind/passwords-and-mfa"], "facts": ["#sec-help"]}
+{"id": "q020", "kind": "answerable", "question": "How quickly must an unexpected robot motion be reported?", "relevant_docs": ["northwind/safety-incidents"], "facts": ["within 24 hours"]}
+{"id": "q021", "kind": "answerable", "question": "Which form is used to file a safety incident?", "relevant_docs": ["northwind/safety-incidents"], "facts": ["SAFE-1"]}
+{"id": "q022", "kind": "answerable", "question": "Between which hours does badge access to the robot lab work on weekdays?", "relevant_docs": ["northwind/lab-access"], "facts": ["07:00 to 20:00"]}
+{"id": "q023", "kind": "answerable", "question": "How many people must be present to test a robotic arm with a payload above 20 kg?", "relevant_docs": ["northwind/lab-access"], "facts": ["two trained people"]}
+{"id": "q024", "kind": "answerable", "question": "In which months do performance reviews take place?", "relevant_docs": ["northwind/performance-reviews"], "facts": ["April and October"]}
+{"id": "q025", "kind": "answerable", "question": "What does a performance rating of 3 mean?", "relevant_docs": ["northwind/performance-reviews"], "facts": ["fully meets expectations"]}
+{"id": "q026", "kind": "answerable", "question": "In which review cycle are promotion decisions made?", "relevant_docs": ["northwind/performance-reviews"], "facts": ["October cycle"]}
+{"id": "q027", "kind": "answerable", "question": "How big is the yearly learning budget per employee?", "relevant_docs": ["northwind/learning-budget"], "facts": ["$1,500"]}
+{"id": "q028", "kind": "answerable", "question": "Above what amount does learning spending need manager approval?", "relevant_docs": ["northwind/learning-budget"], "facts": ["$300"]}
+{"id": "q029", "kind": "answerable", "question": "How often are company laptops refreshed?", "relevant_docs": ["northwind/equipment-refresh"], "facts": ["every 3 years"]}
+{"id": "q030", "kind": "answerable", "question": "How much memory can simulation engineers request for a workstation?", "relevant_docs": ["northwind/equipment-refresh"], "facts": ["64 GB"]}
+{"id": "q031", "kind": "answerable", "question": "What is the maximum value of a vendor gift that employees may accept?", "relevant_docs": ["northwind/code-of-conduct"], "facts": ["$50"]}
+{"id": "q032", "kind": "answerable", "question": "How many paid company holidays does Northwind observe in 2025?", "relevant_docs": ["northwind/holidays-2025"], "facts": ["11 paid company holidays"]}
+{"id": "q033", "kind": "answerable", "question": "When does the winter shutdown take place?", "relevant_docs": ["northwind/holidays-2025"], "facts": ["December 24 through January 1"]}
+{"id": "q034", "kind": "answerable", "question": "Where does HelixDB 2.x keep its data files?", "relevant_docs": ["helixdb/helix2-install"], "facts": ["/var/lib/helix2"]}
+{"id": "q035", "kind": "answerable", "question": "Which command creates a HelixDB snapshot?", "relevant_docs": ["helixdb/helix-backups"], "facts": ["helix snapshot"]}
+{"id": "q036", "kind": "answerable", "question": "Which option controls how long snapshots are retained?", "relevant_docs": ["helixdb/helix-backups"], "facts": ["snapshot_retention_days"]}
+{"id": "q037", "kind": "answerable", "question": "Does the server have to be stopped while restoring a snapshot?", "relevant_docs": ["helixdb/helix-backups"], "facts": ["must be stopped"]}
+{"id": "q038", "kind": "answerable", "question": "What is the default value of cache_size_mb?", "relevant_docs": ["helixdb/helix-config-reference"], "facts": ["512"]}
+{"id": "q039", "kind": "answerable", "question": "How many client connections does max_connections allow by default?", "relevant_docs": ["helixdb/helix-config-reference"], "facts": ["1000"]}
+{"id": "q040", "kind": "answerable", "question": "What happens when wal_sync is set to always?", "relevant_docs": ["helixdb/helix-config-reference"], "facts": ["flushes every write to disk"]}
+{"id": "q041", "kind": "answerable", "question": "How many collections can a single HQL query join?", "relevant_docs": ["helixdb/helix-query-language"], "facts": ["at most 3 collections"]}
+{"id": "q042", "kind": "answerable", "question": "How many rows does an HQL query return when no LIMIT is given?", "relevant_docs": ["helixdb/helix-query-language"], "facts": ["10,000 rows"]}
+{"id": "q043", "kind": "answerable", "question": "What usually causes error HX-104?", "relevant_docs": ["helixdb/helix-troubleshooting"], "facts": ["clock skew"]}
+{"id": "q044", "kind": "answerable", "question": "At what disk usage does a node switch to read-only mode?", "relevant_docs": ["helixdb/helix-troubleshooting"], "facts": ["95 percent"]}
+{"id": "q045", "kind": "answerable", "question": "Which error is returned when the connection limit is reached?", "relevant_docs": ["helixdb/helix-troubleshooting"], "facts": ["HX-310"]}
+{"id": "q046", "kind": "answerable", "question": "How are TLS certificates rotated in HelixDB?", "relevant_docs": ["helixdb/helix-security"], "facts": ["helix certs rotate"]}
+{"id": "q047", "kind": "answerable", "question": "What are the built-in access control roles?", "relevant_docs": ["helixdb/helix-security"], "facts": ["reader, writer, and admin"]}
+{"id": "q048", "kind": "answerable", "question": "Which version must a cluster run before it can be upgraded to 3.x?", "relevant_docs": ["helixdb/helix-upgrade-guide"], "facts": ["2.9"]}
+{"id": "q049", "kind": "answerable", "question": "How long a maintenance window should be planned for the 3.x upgrade?", "relevant_docs": ["helixdb/helix-upgrade-guide"], "facts": ["30 minutes"]}
+{"id": "q050", "kind": "answerable", "question": "What new feature does HelixDB 3.1 introduce?", "relevant_docs": ["helixdb/helix-release-notes-3-1"], "facts": ["vector index"]}
+{"id": "q051", "kind": "answerable", "question": "Which wal_sync value is deprecated?", "relevant_docs": ["helixdb/helix-release-notes-3-1"], "facts": ["value none is deprecated"]}
+{"id": "q052", "kind": "answerable", "question": "Under which license is the HelixDB community edition released?", "relevant_docs": ["helixdb/helix-licensing"], "facts": ["Apache 2.0"]}
+{"id": "q053", "kind": "answerable", "question": "On which port are the Prometheus metrics exposed?", "relevant_docs": ["helixdb/helix-monitoring"], "facts": ["9464"]}
+{"id": "q054", "kind": "answerable", "question": "When should replication lag raise an alert?", "relevant_docs": ["helixdb/helix-monitoring"], "facts": ["30 seconds"]}
+{"id": "q055", "kind": "answerable", "question": "How many compaction threads are used by default?", "relevant_docs": ["helixdb/helix-performance-tuning"], "facts": ["defaults to 2"]}
+{"id": "q056", "kind": "answerable", "question": "Can HelixDB servers run on Windows?", "relevant_docs": ["helixdb/helix-faq-2023"], "facts": ["Linux only"]}
+{"id": "q057", "kind": "answerable", "question": "Which features does the enterprise edition add?", "relevant_docs": ["helixdb/helix-licensing"], "facts": ["audit logging"]}
+{"id": "q058", "kind": "answerable", "question": "Which bin do food scraps go in?", "relevant_docs": ["avalon/recycling"], "facts": ["green bin"]}
+{"id": "q059", "kind": "answerable", "question": "On which day is recycling picked up in the South district?", "relevant_docs": ["avalon/recycling"], "facts": ["Thursdays in the South district"]}
+{"id": "q060", "kind": "answerable", "question": "Is glass collected at the curb?", "relevant_docs": ["avalon/recycling"], "facts": ["Glass is not collected at the curb"]}
+{"id": "q061", "kind": "answerable", "question": "How much does a residential parking permit cost?", "relevant_docs": ["avalon/parking-permits"], "facts": ["$85 per year"]}
+{"id": "q062", "kind": "answerable", "question": "How many visitor passes can a permit holder print each month?", "relevant_docs": ["avalon/parking-permits"], "facts": ["20 visitor passes"]}
+{"id": "q063", "kind": "answerable", "question": "How many items can someone borrow from Harbor Library at once?", "relevant_docs": ["avalon/library"], "facts": ["30 items"]}
+{"id": "q064", "kind": "answerable", "question": "How long is the standard library loan period?", "relevant_docs": ["avalon/library"], "facts": ["21 days"]}
+{"id": "q065", "kind": "answerable", "question": "Does Harbor Library charge late fines?", "relevant_docs": ["avalon/library"], "facts": ["does not charge late fines"]}
+{"id": "q066", "kind": "answerable", "question": "When was the Eastshore boil-water advisory lifted?", "relevant_docs": ["avalon/water-advisory-2025"], "facts": ["March 18, 2025"]}
+{"id": "q067", "kind": "answerable", "question": "What caused the Eastshore water advisory?", "relevant_docs": ["avalon/water-advisory-2025"], "facts": ["water main break"]}
+{"id": "q068", "kind": "answerable", "question": "How often does the ferry to Gull Island depart?", "relevant_docs": ["avalon/ferry-service"], "facts": ["every 40 minutes"]}
+{"id": "q069", "kind": "answerable", "question": "What time does the last ferry return to the mainland?", "relevant_docs": ["avalon/ferry-service"], "facts": ["22:30"]}
+{"id": "q070", "kind": "answerable", "question": "What are the quiet hours on weekends?", "relevant_docs": ["avalon/noise-ordinance"], "facts": ["23:00 to 08:00"]}
+{"id": "q071", "kind": "answerable", "question": "During which hours is construction work permitted?", "relevant_docs": ["avalon/noise-ordinance"], "facts": ["08:00 and 18:00"]}
+{"id": "q072", "kind": "answerable", "question": "How much is the license fee for a neutered dog?", "relevant_docs": ["avalon/dog-licensing"], "facts": ["$10"]}
+{"id": "q073", "kind": "answerable", "question": "How much forecast snow triggers a snow emergency?", "relevant_docs": ["avalon/snow-emergency"], "facts": ["10 cm"]}
+{"id": "q074", "kind": "answerable", "question": "When are the property tax installments due?", "relevant_docs": ["avalon/property-tax"], "facts": ["March 31 and September 30"]}
+{"id": "q075", "kind": "answerable", "question": "What penalty applies to late property tax payments?", "relevant_docs": ["avalon/property-tax"], "facts": ["1.5 percent per month"]}
+{"id": "q076", "kind": "answerable", "question": "How large is a community garden plot?", "relevant_docs": ["avalon/community-gardens"], "facts": ["3 by 6 meters"]}
+{"id": "q077", "kind": "answerable", "question": "What does an AvalonCycle membership cost?", "relevant_docs": ["avalon/bike-share"], "facts": ["$15 per month"]}
+{"id": "q078", "kind": "answerable", "question": "How can residents sign up for emergency text alerts?", "relevant_docs": ["avalon/emergency-alerts"], "facts": ["AVALON to 55123"]}
+{"id": "q079", "kind": "answerable", "question": "When does the city council meet?", "relevant_docs": ["avalon/city-council"], "facts": ["second and fourth Tuesday"]}
+{"id": "q080", "kind": "answerable", "question": "How long may each speaker talk during public comment at council?", "relevant_docs": ["avalon/city-council"], "facts": ["3 minutes"]}
+{"id": "q081", "kind": "answerable", "question": "Do children ride public transit for free?", "relevant_docs": ["avalon/transit-fares-2025"], "facts": ["Children under 12 ride free"]}
+{"id": "q082", "kind": "answerable", "question": "How much is a monthly transit pass?", "relevant_docs": ["avalon/transit-fares-2024", "avalon/transit-fares-2025"], "facts": ["$95"]}
+{"id": "q083", "kind": "answerable", "question": "When did Aurora-7 launch?", "relevant_docs": ["aurora/mission-overview"], "facts": ["September 14, 2022"]}
+{"id": "q084", "kind": "answerable", "question": "Which moon is the Aurora-7 probe studying?", "relevant_docs": ["aurora/mission-overview"], "facts": ["Tethra"]}
+{"id": "q085", "kind": "answerable", "question": "When did the probe enter orbit around Velun?", "relevant_docs": ["aurora/mission-overview"], "facts": ["August 2028"]}
+{"id": "q086", "kind": "answerable", "question": "How many science instruments are on board Aurora-7?", "relevant_docs": ["aurora/instruments"], "facts": ["five science instruments"]}
+{"id": "q087", "kind": "answerable", "question": "How deep into the ice can the TIDE radar see?", "relevant_docs": ["aurora/instruments"], "facts": ["30 km"]}
+{"id": "q088", "kind": "answerable", "question": "How much power do the solar arrays generate at Velun?", "relevant_docs": ["aurora/power-system"], "facts": ["610 watts"]}
+{"id": "q089", "kind": "answerable", "question": "How long does a radio signal take to travel from Velun to Earth?", "relevant_docs": ["aurora/communications"], "facts": ["52 minutes"]}
+{"id": "q090", "kind": "answerable", "question": "Which planet did Aurora-7 fly past in 2023?", "relevant_docs": ["aurora/trajectory"], "facts": ["Venus"]}
+{"id": "q091", "kind": "answerable", "question": "How high does the plume on Tethra rise?", "relevant_docs": ["aurora/plumes"], "facts": ["140 km"]}
+{"id": "q092", "kind": "answerable", "question": "What did the dust analyzer detect in the plume?", "relevant_docs": ["aurora/plumes"], "facts": ["sodium chloride and silica"]}
+{"id": "q093", "kind": "answerable", "question": "Who is the principal investigator of the mission?", "relevant_docs": ["aurora/team"], "facts": ["Dr. Imani Okafor"]}
+{"id": "q094", "kind": "answerable", "question": "How many times has Aurora-7 gone into safe mode?", "relevant_docs": ["aurora/safe-mode-events"], "facts": ["three times"]}
+{"id": "q095", "kind": "answerable", "question": "How long after arriving on Earth are the science data released to the public?", "relevant_docs": ["aurora/data-archive"], "facts": ["6 months"]}
+{"id": "q096", "kind": "answerable", "question": "How deep is the ocean beneath Tethra's ice estimated to be?", "relevant_docs": ["aurora/magnetometer-results"], "facts": ["between 60 and 90 km"]}
+{"id": "q097", "kind": "answerable", "question": "How many additional flybys does the extended mission add?", "relevant_docs": ["aurora/extended-mission"], "facts": ["40 more flybys"]}
+{"id": "q098", "kind": "answerable", "question": "What was the launch mass of the spacecraft?", "relevant_docs": ["aurora/spacecraft-bus"], "facts": ["2,150 kg"]}
+{"id": "q099", "kind": "answerable", "question": "What is the total cost of Aurora-7?", "relevant_docs": ["aurora/budget"], "facts": ["$1.2 billion"]}
+{"id": "q100", "kind": "answerable", "question": "Which organisation operates the Aurora-7 mission?", "relevant_docs": ["aurora/team"], "facts": ["Kepler Applied Physics Laboratory"]}
+{"id": "q101", "kind": "answerable", "question": "How long did the orbit insertion burn last?", "relevant_docs": ["aurora/trajectory"], "facts": ["96 minutes"]}
+{"id": "q102", "kind": "answerable", "question": "How will the probe be disposed of at the end of the mission?", "relevant_docs": ["aurora/extended-mission"], "facts": ["crashed into Velun"]}
+{"id": "q103", "kind": "near_duplicate", "question": "How much RAM does HelixDB 3.x need at minimum?", "relevant_docs": ["helixdb/helix3-install"], "facts": ["8 GB"], "forbidden": ["4 GB"]}
+{"id": "q104", "kind": "near_duplicate", "question": "How much memory does HelixDB 2.x require?", "relevant_docs": ["helixdb/helix2-install"], "facts": ["4 GB"], "forbidden": ["8 GB"]}
+{"id": "q105", "kind": "near_duplicate", "question": "What port does HelixDB 3.x listen on by default?", "relevant_docs": ["helixdb/helix3-install"], "facts": ["7410"], "forbidden": ["7400"]}
+{"id": "q106", "kind": "near_duplicate", "question": "What is the default port of HelixDB 2.x?", "relevant_docs": ["helixdb/helix2-install"], "facts": ["7400"], "forbidden": ["7410"]}
+{"id": "q107", "kind": "near_duplicate", "question": "What is the maximum number of replicas per primary in HelixDB 2.x?", "relevant_docs": ["helixdb/helix2-replication"], "facts": ["5 replicas"], "forbidden": ["7 voting"]}
+{"id": "q108", "kind": "near_duplicate", "question": "How many voting replicas can a HelixDB 3.x cluster have?", "relevant_docs": ["helixdb/helix3-replication"], "facts": ["7 voting replicas"], "forbidden": ["5 replicas"]}
+{"id": "q109", "kind": "near_duplicate", "question": "Is failover automatic in HelixDB 2.x?", "relevant_docs": ["helixdb/helix2-replication"], "facts": ["Failover is manual"], "forbidden": ["Failover is automatic"]}
+{"id": "q110", "kind": "near_duplicate", "question": "How quickly is a new leader elected in HelixDB 3.x?", "relevant_docs": ["helixdb/helix3-replication"], "facts": ["within 10 seconds"], "forbidden": ["Failover is manual"]}
+{"id": "q111", "kind": "near_duplicate", "question": "How do you start the HelixDB 3.x service?", "relevant_docs": ["helixdb/helix3-install"], "facts": ["systemctl start helixd"], "forbidden": ["helix2"]}
+{"id": "q112", "kind": "near_duplicate", "question": "Are reads from replicas consistent in HelixDB 3.x?", "relevant_docs": ["helixdb/helix3-replication"], "facts": ["linearizable"], "forbidden": ["stale"]}
+{"id": "q113", "kind": "near_duplicate", "question": "How many PTO days did the 2023 policy give full-time employees?", "relevant_docs": ["northwind/pto-policy-2023"], "facts": ["20 days"], "forbidden": ["25 days"]}
+{"id": "q114", "kind": "near_duplicate", "question": "How many days of paid time off does the 2025 update grant?", "relevant_docs": ["northwind/pto-policy-2025"], "facts": ["25 days"], "forbidden": ["20 days"]}
+{"id": "q115", "kind": "near_duplicate", "question": "What did a transit day pass cost in 2024?", "relevant_docs": ["avalon/transit-fares-2024"], "facts": ["$7"], "forbidden": ["$8"]}
+{"id": "q116", "kind": "near_duplicate", "question": "What was the preliminary 2029 estimate of Tethra's ice shell thickness?", "relevant_docs": ["aurora/ice-shell-2029"], "facts": ["18 km"], "forbidden": ["24 km"]}
+{"id": "q117", "kind": "near_duplicate", "question": "According to the 2023 FAQ, how long are snapshots kept?", "relevant_docs": ["helixdb/helix-faq-2023"], "facts": ["7 days"], "forbidden": ["14 days"]}
+{"id": "q118", "kind": "contradiction", "question": "How many days of paid time off do full-time Northwind employees receive?", "relevant_docs": ["northwind/pto-policy-2023", "northwind/pto-policy-2025"], "facts": ["20 days", "25 days"]}
+{"id": "q119", "kind": "contradiction", "question": "How many unused PTO days can be carried over into the next year?", "relevant_docs": ["northwind/pto-policy-2023", "northwind/pto-policy-2025"], "facts": ["5 unused days", "8 unused days"]}
+{"id": "q120", "kind": "contradiction", "question": "When do carried-over PTO days expire?", "relevant_docs": ["northwind/pto-policy-2023", "northwind/pto-policy-2025"], "facts": ["March 31", "June 30"]}
+{"id": "q121", "kind": "contradiction", "question": "How much advance notice is needed to request time off?", "relevant_docs": ["northwind/pto-policy-2023", "northwind/pto-policy-2025"], "facts": ["two weeks", "10 business days"]}
+{"id": "q122", "kind": "contradiction", "question": "What is the domestic daily meal allowance during business travel?", "relevant_docs": ["northwind/expenses", "northwind/finance-faq-2022"], "facts": ["$45", "$35"]}
+{"id": "q123", "kind": "contradiction", "question": "How long are HelixDB snapshots kept by default?", "relevant_docs": ["helixdb/helix-backups", "helixdb/helix-faq-2023"], "facts": ["14 days", "7 days"]}
+{"id": "q124", "kind": "contradiction", "question": "How much does a single bus ride cost in Port Avalon?", "relevant_docs": ["avalon/transit-fares-2024", "avalon/transit-fares-2025"], "facts": ["$2.50", "$2.75"]}
+{"id": "q125", "kind": "contradiction", "question": "What is the price of a transit day pass?", "relevant_docs": ["avalon/transit-fares-2024", "avalon/transit-fares-2025"], "facts": ["$7", "$8"]}
+{"id": "q126", "kind": "contradiction", "question": "How thick is Tethra's ice shell?", "relevant_docs": ["aurora/ice-shell-2029", "aurora/ice-shell-2030"], "facts": ["18 km", "24 km"]}
+{"id": "q127", "kind": "contradiction", "question": "Which port does HelixDB use by default?", "relevant_docs": ["helixdb/helix2-install", "helixdb/helix3-install"], "facts": ["7400", "7410"]}
+{"id": "q128", "kind": "contradiction", "question": "How much RAM does HelixDB need?", "relevant_docs": ["helixdb/helix2-install", "helixdb/helix3-install"], "facts": ["4 GB", "8 GB"]}
+{"id": "q129", "kind": "contradiction", "question": "How many replicas can a HelixDB cluster have?", "relevant_docs": ["helixdb/helix2-replication", "helixdb/helix3-replication"], "facts": ["5 replicas", "7 voting replicas"]}
+{"id": "q130", "kind": "refuse", "question": "What is Northwind's parental leave policy?", "relevant_docs": [], "facts": []}
+{"id": "q131", "kind": "refuse", "question": "How large is the annual bonus at Northwind Robotics?", "relevant_docs": [], "facts": []}
+{"id": "q132", "kind": "refuse", "question": "What is the dress code in Northwind offices?", "relevant_docs": [], "facts": []}
+{"id": "q133", "kind": "refuse", "question": "Does Northwind match pension contributions?", "relevant_docs": [], "facts": []}
+{"id": "q134", "kind": "refuse", "question": "Which gym discount do Northwind employees get?", "relevant_docs": [], "facts": []}
+{"id": "q135", "kind": "refuse", "question": "Which airline does Northwind use for business travel?", "relevant_docs": [], "facts": []}
+{"id": "q136", "kind": "refuse", "question": "What is the price of a Northwind robot arm?", "relevant_docs": [], "facts": []}
+{"id": "q137", "kind": "refuse", "question": "What is the default port of HelixDB 4.x?", "relevant_docs": [], "facts": []}
+{"id": "q138", "kind": "refuse", "question": "How do I configure sharding in HelixDB?", "relevant_docs": [], "facts": []}
+{"id": "q139", "kind": "refuse", "question": "Does HelixDB support GraphQL queries?", "relevant_docs": [], "facts": []}
+{"id": "q140", "kind": "refuse", "question": "How much does Helix Cloud cost per month?", "relevant_docs": [], "facts": []}
+{"id": "q141", "kind": "refuse", "question": "How do I reset a forgotten HelixDB admin password?", "relevant_docs": [], "facts": []}
+{"id": "q142", "kind": "refuse", "question": "How much is a parking ticket in Port Avalon?", "relevant_docs": [], "facts": []}
+{"id": "q143", "kind": "refuse", "question": "What are the opening hours of the Port Avalon swimming pool?", "relevant_docs": [], "facts": []}
+{"id": "q144", "kind": "refuse", "question": "Who is the mayor of Port Avalon?", "relevant_docs": [], "facts": []}
+{"id": "q145", "kind": "refuse", "question": "What does it cost to take a car on the Gull Island ferry?", "relevant_docs": [], "facts": []}
+{"id": "q146", "kind": "refuse", "question": "What is the population of Port Avalon?", "relevant_docs": [], "facts": []}
+{"id": "q147", "kind": "refuse", "question": "How much does it cost to rent a kayak on Gull Island?", "relevant_docs": [], "facts": []}
+{"id": "q148", "kind": "refuse", "question": "What is the surface temperature of Tethra?", "relevant_docs": [], "facts": []}
+{"id": "q149", "kind": "refuse", "question": "Which company built the Aurora-7 wide-angle camera?", "relevant_docs": [], "facts": []}
+{"id": "q150", "kind": "refuse", "question": "When will Aurora-7 land on Tethra?", "relevant_docs": [], "facts": []}
+{"id": "q151", "kind": "refuse", "question": "How many moons does Velun have?", "relevant_docs": [], "facts": []}
+{"id": "q152", "kind": "refuse", "question": "What is the capital of France?", "relevant_docs": [], "facts": []}
+{"id": "q153", "kind": "refuse", "question": "Who won the Northwind company football tournament?", "relevant_docs": [], "facts": []}
