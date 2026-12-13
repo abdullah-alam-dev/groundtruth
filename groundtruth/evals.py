@@ -36,7 +36,15 @@ GATED_METRICS = {
     "faithfulness": "higher",
     "refusal_accuracy": "higher",
     "contradiction_detection": "higher",
+    "correctness_paraphrased": "higher",
+    "answered_accuracy": "higher",
 }
+
+# Questions whose content terms mostly appear verbatim in their gold document are easy for
+# lexical retrieval. Correctness is reported separately for "paraphrased" questions
+# (overlap below this cut) so a golden set written in the documents' own words cannot
+# silently inflate the headline number.
+PARAPHRASE_OVERLAP = 0.75
 
 
 @dataclass
@@ -102,6 +110,17 @@ def validate_golden(items: list[GoldenItem], corpus_dir: Path = CORPUS_DIR) -> l
     return problems
 
 
+def lexical_overlap(question: str, doc_texts: list[str]) -> float | None:
+    """Share of the question's content terms that appear anywhere in its gold documents."""
+    from .text import query_tokens
+
+    q = set(query_tokens(question))
+    if not q or not doc_texts:
+        return None
+    vocab = set(tokenize(" ".join(doc_texts)))
+    return round(len(q & vocab) / len(q), 4)
+
+
 def strict_faithful(sentence: str, cited_spans: list[str]) -> bool:
     """Independent, stricter re-check used only for the faithfulness metric:
     every content token and every number of the sentence must appear in one cited span."""
@@ -151,8 +170,10 @@ def evaluate_item(gt: GroundTruth, item: GoldenItem) -> dict:
         strict_faithful(s.text, [gt.index.by_id[c.chunk_id].text[c.start:c.end] for c in s.citations])
         for s in answer.sentences
     ]
+    gold_texts = [" ".join([c.title, *c.sections, c.text]) for c in gt.chunks if c.doc_id in rel]
     return {
         "id": item.id, "kind": item.kind, "split": item.split, "question": item.question,
+        "lexical_overlap": lexical_overlap(item.question, gold_texts),
         "refused": answer.refused, "correct": correct, "answer": answer.text,
         "facts_found": facts_found, "forbidden_found": forbidden_found,
         "retrieved_docs": docs_ranked, "recall": recall, "rr": rr, "recall1": recall1,
@@ -194,10 +215,17 @@ def aggregate(records: list[dict]) -> dict:
         "citation_precision": round(sum(r["relevant_citations"] for r in answered_relevant) / total_cites, 4) if total_cites else None,
         "citation_coverage": round(sum(r["cited_sentences"] for r in records) / total_sents, 4) if total_sents else None,
         "faithfulness": round(sum(r["faithful_sentences"] for r in records) / total_sents, 4) if total_sents else None,
+        # When the system does answer, how often is the answer right? (wrong = hallucination risk)
+        "answered_accuracy": _mean([float(r["correct"]) for r in records if not r["refused"]]),
         "refusal_accuracy": _mean([float(r["refused"] == (r["kind"] == "refuse")) for r in records]),
         "refusal_recall": _mean([float(r["refused"]) for r in should_refuse]),
         "false_refusal_rate": _mean([float(r["refused"]) for r in should_answer]),
         "contradiction_detection": _mean([float(r["contradictions"] > 0) for r in contra]),
+        "correctness_lexical": _mean([float(r["correct"]) for r in records
+                                      if r.get("lexical_overlap") is not None and r["lexical_overlap"] >= PARAPHRASE_OVERLAP]),
+        "correctness_paraphrased": _mean([float(r["correct"]) for r in records
+                                          if r.get("lexical_overlap") is not None and r["lexical_overlap"] < PARAPHRASE_OVERLAP]),
+        "n_paraphrased": sum(1 for r in records if r.get("lexical_overlap") is not None and r["lexical_overlap"] < PARAPHRASE_OVERLAP),
         "by_kind": {k: _mean([float(r["correct"]) for r in records if r["kind"] == k]) for k in KINDS},
         "latency_ms_p50": round(statistics.median(lat), 2),
         "latency_ms_p95": round(lat[min(len(lat) - 1, int(0.95 * len(lat)))], 2),
@@ -247,6 +275,9 @@ def format_scorecard(result: dict) -> str:
         ("Evidence recall@5", "evidence_recall_at_k"), ("Evidence MRR", "evidence_mrr"),
         ("Answer correctness", "answer_correctness"), ("Citation precision", "citation_precision"),
         ("Citation coverage", "citation_coverage"), ("Faithfulness", "faithfulness"),
+        ("Correctness: high-overlap questions", "correctness_lexical"),
+        ("Correctness: paraphrased questions", "correctness_paraphrased"),
+        ("Accuracy when it answers", "answered_accuracy"),
         ("Refusal accuracy", "refusal_accuracy"), ("Refusal recall (must-refuse)", "refusal_recall"),
         ("False-refusal rate", "false_refusal_rate"), ("Contradiction detection", "contradiction_detection"),
     ]
@@ -257,6 +288,8 @@ def format_scorecard(result: dict) -> str:
         return "n/a" if v is None else f"{v:.3f}"
 
     out.append(f"| Questions | {m['all']['n']} | {m['dev']['n']} | {m['test']['n']} |")
+    out.append(f"| Paraphrased questions (overlap < {PARAPHRASE_OVERLAP}) | {m['all']['n_paraphrased']} | "
+               f"{m['dev']['n_paraphrased']} | {m['test']['n_paraphrased']} |")
     for label, key in rows:
         out.append(f"| {label} | {f(m['all'][key])} | {f(m['dev'][key])} | {f(m['test'][key])} |")
     for k in KINDS:

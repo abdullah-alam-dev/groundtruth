@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install pinned dependencies
+        run: pip install -r requirements.txt
+      - name: Unit, integration and API tests
+        run: python -m pytest -q
+      - name: Golden-set scorecard
+        run: python -m groundtruth eval
+      - name: Quality gate (fails the build on any metric regression)
+        run: python -m groundtruth gate

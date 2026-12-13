@@ -190,7 +190,7 @@ def _jaccard(a: set[str], b: set[str]) -> float:
 
 def same_claim(a: Evidence, b: Evidence) -> bool:
     """Two sentences state the same kind of fact (wording nearly identical apart from numbers)."""
-    return _jaccard(_claim_terms(a.text), _claim_terms(b.text)) >= 0.5
+    return _jaccard(_claim_terms(a.text), _claim_terms(b.text)) >= 0.6
 
 
 def disambiguates(query_terms: list[str], a: Evidence, b: Evidence) -> Evidence | None:

@@ -86,6 +86,8 @@ def cmd_eval(args) -> int:
                 print(f"  MISS {r['id']} [{r['kind']}/{r['split']}] {r['question']}\n       -> {r['answer'][:140]}")
     if args.save:
         save_json(result, RESULTS_DIR / "scorecard.json")
+        (RESULTS_DIR / "scorecard.md").write_text(format_scorecard(result) + f"\n\nresults sha256: `{result['results_sha256']}`\n",
+                                                 encoding="utf-8", newline="\n")
         print(f"saved {RESULTS_DIR / 'scorecard.json'}")
     return 0
 
@@ -132,6 +134,31 @@ def cmd_ablate(args) -> int:
     return 0
 
 
+README_BLOCKS = {"SCORECARD": "scorecard.md", "ABLATION": "ablation.md"}
+
+
+def sync_readme(text: str) -> str:
+    """Replace the generated blocks in README text with the saved result tables."""
+    import re
+
+    for marker, name in README_BLOCKS.items():
+        body = (RESULTS_DIR / name).read_text(encoding="utf-8").strip()
+        pattern = re.compile(rf"(<!-- {marker}:START -->\n).*?(\n<!-- {marker}:END -->)", re.S)
+        if not pattern.search(text):
+            raise ValueError(f"README is missing the {marker} markers")
+        text = pattern.sub(lambda m: m.group(1) + body + m.group(2), text)
+    return text
+
+
+def cmd_sync_readme(args) -> int:
+    from .config import ROOT
+
+    path = ROOT / "README.md"
+    path.write_text(sync_readme(path.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    print(f"updated {path} from {', '.join(README_BLOCKS.values())}")
+    return 0
+
+
 def cmd_index(args) -> int:
     from .pipeline import GroundTruth
 
@@ -165,6 +192,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("ablate", help="compare retrieval configurations on the golden set")
     p.add_argument("--save", action="store_true")
     p.set_defaults(func=cmd_ablate)
+    p = sub.add_parser("sync-readme", help="copy the saved scorecard/ablation tables into README.md")
+    p.set_defaults(func=cmd_sync_readme)
     p = sub.add_parser("index", help="build (or load) the chunk index and report stats")
     p.add_argument("--docs", nargs="*")
     _add_overrides(p)

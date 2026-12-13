@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groundtruth-rag"
+version = "1.0.0"
+description = "RAG that proves every sentence: hybrid retrieval, reranking, enforced citations, refusal, golden-set CI gate."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn"]
+
+[project.scripts]
+groundtruth = "groundtruth.cli:main"
+
+[tool.setuptools]
+packages = ["groundtruth"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+filterwarnings = [
+    # Raised inside FastAPI's TestClient import with the pinned starlette; not our code.
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]

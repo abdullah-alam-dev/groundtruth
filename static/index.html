@@ -225,7 +225,7 @@
 
   <section class="view" id="view-ablation" hidden>
     <h2>Ablation study</h2>
-    <p class="sub">Same 153 golden questions, same thresholds; only the named component changes. Numbers are read from <code>evals/results/ablation.json</code>, produced by <code>python -m groundtruth ablate --save</code>.</p>
+    <p class="sub">Same golden questions, same thresholds; only the named component changes. Numbers are read from <code>evals/results/ablation.json</code>, produced by <code>python -m groundtruth ablate --save</code>.</p>
     <div class="panel">
       <div class="controls" style="margin-top:0"><span>Metric</span><div class="seg" id="metricseg"></div><span>Regime</span><div class="seg" id="regimeseg"></div></div>
       <div id="chart"></div>
@@ -417,14 +417,16 @@ const METRICS = [
   ["evidence_recall_at_k", "Evidence recall@5"], ["evidence_mrr", "Evidence MRR"],
   ["answer_correctness", "Answer correctness"], ["citation_precision", "Citation precision"],
   ["citation_coverage", "Citation coverage"], ["faithfulness", "Faithfulness"],
+  ["correctness_lexical", "Correctness: high-overlap questions"], ["correctness_paraphrased", "Correctness: paraphrased questions"],
+  ["answered_accuracy", "Accuracy when it answers"],
   ["refusal_accuracy", "Refusal accuracy"], ["refusal_recall", "Refusal recall (must-refuse)"],
   ["false_refusal_rate", "False-refusal rate"], ["contradiction_detection", "Contradiction detection"],
 ];
 async function loadScorecard() {
   try { state.scorecard = await api("/api/scorecard"); } catch (e) { $("#scoretable").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
   const sc = state.scorecard, m = sc.metrics;
-  $("#scoresub").innerHTML = `${m.all.n} golden questions (${m.dev.n} dev used for tuning, ${m.test.n} held-out test). Deterministic — results sha256 <code>${esc(sc.results_sha256.slice(0, 16))}…</code>, index <code>${esc(sc.index_fingerprint)}</code>.`;
-  $("#kpis").innerHTML = [["answer_correctness", "Answer correctness"], ["faithfulness", "Faithfulness"], ["citation_precision", "Citation precision"], ["refusal_accuracy", "Refusal accuracy"], ["contradiction_detection", "Contradictions surfaced"]]
+  $("#scoresub").innerHTML = `${m.all.n} golden questions (${m.dev.n} dev used for tuning, ${m.test.n} held-out test; ${m.all.n_paraphrased} paraphrased, i.e. under 75% term overlap with their source). Deterministic — results sha256 <code>${esc(sc.results_sha256.slice(0, 16))}…</code>, index <code>${esc(sc.index_fingerprint)}</code>.`;
+  $("#kpis").innerHTML = [["answer_correctness", "Answer correctness"], ["answered_accuracy", "Accuracy when it answers"], ["correctness_paraphrased", "Paraphrased questions"], ["faithfulness", "Faithfulness"], ["refusal_accuracy", "Refusal accuracy"], ["contradiction_detection", "Contradictions surfaced"]]
     .map(([k, l]) => `<div class="kpi"><div class="v">${fmt(m.all[k])}</div><div class="l">${l} · test ${fmt(m.test[k])}</div></div>`).join("");
   const kinds = Object.keys(m.all.by_kind);
   $("#scoretable").innerHTML = `<table><thead><tr><th>Metric</th><th>All</th><th>Dev</th><th>Test (held-out)</th></tr></thead><tbody>
@@ -437,7 +439,7 @@ async function loadScorecard() {
 }
 
 // ---------- ablation ----------
-const ABL_COLS = [["recall_at_1", "Recall@1"], ["recall_at_k", "Recall@k"], ["evidence_mrr", "Evid. MRR"], ["answer_correctness", "Correct"],
+const ABL_COLS = [["recall_at_1", "Recall@1"], ["recall_at_k", "Recall@k"], ["evidence_mrr", "Evid. MRR"], ["answer_correctness", "Correct"], ["correctness_paraphrased", "Paraphr."], ["answered_accuracy", "Acc. when answering"],
   ["citation_precision", "Cit. prec."], ["faithfulness", "Faithful"], ["refusal_accuracy", "Refusal acc."], ["contradiction_detection", "Contradictions"]];
 async function loadAblation() {
   try { state.ablation = await api("/api/ablation"); } catch (e) { $("#chart").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }

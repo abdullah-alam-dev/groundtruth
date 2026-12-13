@@ -21,7 +21,8 @@ def ablation_configs(base: Settings) -> list[tuple[str, Settings]]:
 
 COLUMNS = [
     ("Recall@1", "recall_at_1"), ("Recall@k", "recall_at_k"), ("Evid. recall@k", "evidence_recall_at_k"),
-    ("Evid. MRR", "evidence_mrr"), ("Correct", "answer_correctness"),
+    ("Evid. MRR", "evidence_mrr"), ("Correct", "answer_correctness"), ("Paraphrased", "correctness_paraphrased"),
+    ("Acc. when answering", "answered_accuracy"),
     ("Cit. precision", "citation_precision"), ("Faithful", "faithfulness"),
     ("Refusal acc.", "refusal_accuracy"), ("Contradictions", "contradiction_detection"),
 ]
