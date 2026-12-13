@@ -7,13 +7,14 @@ import json
 import sys
 import textwrap
 
-from .config import default_settings
+from .config import Settings, default_settings
 from .evals import (BASELINE_PATH, RESULTS_DIR, baseline_from, format_scorecard, gate, load_golden,
                     run_eval, save_json, validate_golden)
 
 
-def _settings(args):
-    s = default_settings()
+def _settings(args, builtin_only: bool = False):
+    # Evals, gate and ablation always use the built-in corpus so results are reproducible.
+    s = Settings() if builtin_only else default_settings()
     changes = {}
     if getattr(args, "mode", None):
         changes["mode"] = args.mode
@@ -76,7 +77,7 @@ def cmd_eval(args) -> int:
     if problems:
         print("Golden set is invalid:\n  " + "\n  ".join(problems), file=sys.stderr)
         return 2
-    result = run_eval(GroundTruth(_settings(args)), items)
+    result = run_eval(GroundTruth(_settings(args, True)), items)
     print(format_scorecard(result))
     print(f"\nresults sha256: {result['results_sha256']}")
     if args.verbose:
@@ -92,7 +93,7 @@ def cmd_eval(args) -> int:
 def cmd_gate(args) -> int:
     from .pipeline import GroundTruth
 
-    result = run_eval(GroundTruth(_settings(args)))
+    result = run_eval(GroundTruth(_settings(args, True)))
     current = result["metrics"]["all"]
     if args.update_baseline:
         save_json(baseline_from(result), BASELINE_PATH)
@@ -115,7 +116,7 @@ def cmd_gate(args) -> int:
 def cmd_ablate(args) -> int:
     from .ablate import format_table, run_ablation
 
-    result = run_ablation(_settings(args))
+    result = run_ablation(_settings(args, True))
     print(format_table(result, "all"))
     print("\nHeld-out test split only:\n")
     print(format_table(result, "test"))

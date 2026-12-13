@@ -1,0 +1,5333 @@
+{
+  "index_fingerprint": "4e436b05949a8ac3",
+  "metrics": {
+    "all": {
+      "answer_correctness": 0.8562,
+      "by_kind": {
+        "answerable": 0.8725,
+        "contradiction": 0.9167,
+        "near_duplicate": 0.8667,
+        "refuse": 0.75
+      },
+      "citation_coverage": 1.0,
+      "citation_precision": 0.9042,
+      "contradiction_detection": 0.9167,
+      "evidence_mrr": 0.9606,
+      "evidence_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "false_refusal_rate": 0.0698,
+      "latency_ms_p50": 1.89,
+      "latency_ms_p95": 4.27,
+      "mrr": 1.0,
+      "n": 153,
+      "recall_at_1": 1.0,
+      "recall_at_k": 1.0,
+      "refusal_accuracy": 0.902,
+      "refusal_recall": 0.75
+    },
+    "dev": {
+      "answer_correctness": 0.9268,
+      "by_kind": {
+        "answerable": 0.9615,
+        "contradiction": 1.0,
+        "near_duplicate": 1.0,
+        "refuse": 0.7143
+      },
+      "citation_coverage": 1.0,
+      "citation_precision": 0.8947,
+      "contradiction_detection": 1.0,
+      "evidence_mrr": 0.9191,
+      "evidence_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "false_refusal_rate": 0.0,
+      "latency_ms_p50": 2.09,
+      "latency_ms_p95": 3.85,
+      "mrr": 1.0,
+      "n": 41,
+      "recall_at_1": 1.0,
+      "recall_at_k": 1.0,
+      "refusal_accuracy": 0.9512,
+      "refusal_recall": 0.7143
+    },
+    "test": {
+      "answer_correctness": 0.8304,
+      "by_kind": {
+        "answerable": 0.8421,
+        "contradiction": 0.8,
+        "near_duplicate": 0.8571,
+        "refuse": 0.7647
+      },
+      "citation_coverage": 1.0,
+      "citation_precision": 0.9091,
+      "contradiction_detection": 0.8,
+      "evidence_mrr": 0.9754,
+      "evidence_recall_at_k": 1.0,
+      "faithfulness": 1.0,
+      "false_refusal_rate": 0.0947,
+      "latency_ms_p50": 1.84,
+      "latency_ms_p95": 4.42,
+      "mrr": 1.0,
+      "n": 112,
+      "recall_at_1": 1.0,
+      "recall_at_k": 1.0,
+      "refusal_accuracy": 0.8839,
+      "refusal_recall": 0.7647
+    }
+  },
+  "records": [
+    {
+      "answer": "Every employee receives 10 paid sick days per year, separate from paid time off.",
+      "citations": [
+        "northwind/sick-leave#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "10 paid sick days"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q001",
+      "kind": "answerable",
+      "latency_ms": 2.4248999998235377,
+      "question": "How many paid sick days does each employee get per year?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/sick-leave",
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023",
+        "northwind/holidays-2025"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "A doctor's note is only required after 3 consecutive sick days.",
+      "citations": [
+        "northwind/sick-leave#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6257,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "3 consecutive sick days"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q002",
+      "kind": "answerable",
+      "latency_ms": 1.7499999994470272,
+      "question": "After how many consecutive days of illness is a doctor's note needed?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/sick-leave",
+        "helixdb/helix-release-notes-3-1",
+        "northwind/pto-policy-2025",
+        "northwind/expenses"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.5351,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q003",
+      "kind": "answerable",
+      "latency_ms": 3.1541000007564435,
+      "question": "Can sick days be used to look after an ill child?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/sick-leave",
+        "northwind/pto-policy-2025",
+        "northwind/holidays-2025",
+        "northwind/pto-policy-2023"
+      ],
+      "rr": 1.0,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.508,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.5,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q004",
+      "kind": "answerable",
+      "latency_ms": 2.1391999998741085,
+      "question": "How many days per week can staff work from home?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/remote-work",
+        "northwind/onboarding"
+      ],
+      "rr": 1.0,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "Everyone is expected to be reachable during core hours, 10:00 to 15:00 local time, regardless of location.",
+      "citations": [
+        "northwind/remote-work#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "10:00 to 15:00"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q005",
+      "kind": "answerable",
+      "latency_ms": 3.171000000293134,
+      "question": "During which core hours must employees be reachable?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/remote-work",
+        "northwind/pto-policy-2025",
+        "northwind/learning-budget",
+        "northwind/pto-policy-2023",
+        "helixdb/helix-performance-tuning"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "New hybrid employees receive a one-time home office stipend of $600 for a desk, chair, or monitor.",
+      "citations": [
+        "northwind/remote-work#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$600"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q006",
+      "kind": "answerable",
+      "latency_ms": 2.5800000003073364,
+      "question": "How large is the home office stipend for new hybrid employees?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/remote-work",
+        "northwind/onboarding",
+        "helixdb/helix-release-notes-3-1"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Working from another country requires approval from HR and is limited to 20 working days per year.",
+      "citations": [
+        "northwind/remote-work#2"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.698,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "20 working days"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q007",
+      "kind": "answerable",
+      "latency_ms": 2.132800000254065,
+      "question": "For how long per year can someone work from another country?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/remote-work",
+        "northwind/equipment-refresh",
+        "northwind/safety-incidents",
+        "aurora/team"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The daily meal allowance during business travel is $45 for domestic trips and $70 for international trips. The daily meal allowance during business travel is $35 for domestic trips.",
+      "citations": [
+        "northwind/expenses#0",
+        "northwind/finance-faq-2022#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$70"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q008",
+      "kind": "answerable",
+      "latency_ms": 5.526200000531389,
+      "question": "What is the daily meal allowance on international business trips?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/expenses",
+        "northwind/finance-faq-2022",
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023",
+        "northwind/sick-leave"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "Receipts are required for any single expense above $25.",
+      "citations": [
+        "northwind/expenses#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6328,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$25"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q009",
+      "kind": "answerable",
+      "latency_ms": 1.6638999986753333,
+      "question": "Above what amount is a receipt required for an expense?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/expenses",
+        "northwind/onboarding",
+        "northwind/lab-access"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "Expense reports must be submitted in Ledgerly within 30 days of the expense.",
+      "citations": [
+        "northwind/expenses#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "30 days"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q010",
+      "kind": "answerable",
+      "latency_ms": 2.4118000001180917,
+      "question": "Within how many days must expense reports be submitted?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/expenses",
+        "northwind/safety-incidents",
+        "northwind/pto-policy-2023"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Expense reports must be submitted in Ledgerly within 30 days of the expense. Photos taken with the Ledgerly mobile app are accepted as originals.",
+      "citations": [
+        "northwind/expenses#1",
+        "northwind/expenses#1"
+      ],
+      "cited_sentences": 2,
+      "confidence": 0.6595,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "Ledgerly"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q011",
+      "kind": "answerable",
+      "latency_ms": 2.046100000370643,
+      "question": "Which app is used to file expense reports?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "northwind/expenses",
+        "northwind/safety-incidents",
+        "northwind/passwords-and-mfa"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.4581,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q012",
+      "kind": "answerable",
+      "latency_ms": 1.49280000005092,
+      "question": "What class may employees fly on a seven-hour flight?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/travel-booking",
+        "northwind/remote-work",
+        "northwind/pto-policy-2025",
+        "northwind/learning-budget",
+        "northwind/pto-policy-2023"
+      ],
+      "rr": 1.0,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The nightly hotel cap is $220 in most cities and $320 in high-cost cities such as London, Tokyo, and New York.",
+      "citations": [
+        "northwind/travel-booking#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$320"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q013",
+      "kind": "answerable",
+      "latency_ms": 0.737299998945673,
+      "question": "What is the nightly hotel cap in London?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/travel-booking",
+        "helixdb/helix-query-language"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "All flights and hotels are booked through TripDesk.",
+      "citations": [
+        "northwind/travel-booking#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.8411,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "TripDesk"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q014",
+      "kind": "answerable",
+      "latency_ms": 1.4491000001726206,
+      "question": "Which tool must be used to book flights and hotels?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/travel-booking",
+        "northwind/learning-budget",
+        "northwind/holidays-2025",
+        "northwind/sick-leave"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Laptops are shipped 5 business days before a new hire's start date.",
+      "citations": [
+        "northwind/onboarding#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "5 business days before"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q015",
+      "kind": "answerable",
+      "latency_ms": 1.3908000000810716,
+      "question": "When are laptops shipped to new hires?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/onboarding",
+        "northwind/equipment-refresh",
+        "helixdb/helix-release-notes-3-1"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Security awareness training must be completed within 14 days of the start date.",
+      "citations": [
+        "northwind/onboarding#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7658,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "within 14 days"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q016",
+      "kind": "answerable",
+      "latency_ms": 3.381900000022142,
+      "question": "How soon must new hires finish security awareness training?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/onboarding",
+        "helixdb/helix-security",
+        "northwind/lab-access"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.2845,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q017",
+      "kind": "answerable",
+      "latency_ms": 0.9307999989687232,
+      "question": "What is the minimum length of a passphrase?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/passwords-and-mfa"
+      ],
+      "rr": 1.0,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "SMS codes are not allowed as a second factor.",
+      "citations": [
+        "northwind/passwords-and-mfa#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.8218,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "SMS codes are not allowed"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q018",
+      "kind": "answerable",
+      "latency_ms": 2.9912999998487066,
+      "question": "Are SMS codes accepted as a second factor?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/passwords-and-mfa",
+        "northwind/code-of-conduct",
+        "helixdb/helix-monitoring"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Suspected phishing messages should be reported with the Report button in the mail client or in the #sec-help chat channel.",
+      "citations": [
+        "northwind/passwords-and-mfa#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.5913,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "#sec-help"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q019",
+      "kind": "answerable",
+      "latency_ms": 2.321699999811244,
+      "question": "Where should employees report a suspected phishing email?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/passwords-and-mfa",
+        "northwind/safety-incidents",
+        "northwind/expenses"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Any injury, near miss, or unexpected robot motion must be reported within 24 hours, even if nobody was hurt.",
+      "citations": [
+        "northwind/safety-incidents#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "within 24 hours"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q020",
+      "kind": "answerable",
+      "latency_ms": 1.482500001657172,
+      "question": "How quickly must an unexpected robot motion be reported?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/safety-incidents",
+        "northwind/passwords-and-mfa",
+        "northwind/lab-access"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "Incidents are filed with form SAFE-1 in the safety portal.",
+      "citations": [
+        "northwind/safety-incidents#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.8222,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "SAFE-1"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q021",
+      "kind": "answerable",
+      "latency_ms": 1.5191000002232613,
+      "question": "Which form is used to file a safety incident?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/safety-incidents",
+        "northwind/holidays-2025",
+        "northwind/sick-leave",
+        "northwind/onboarding"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Badge access to the robot lab is available from 07:00 to 20:00 on weekdays.",
+      "citations": [
+        "northwind/lab-access#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.8803,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "07:00 to 20:00"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q022",
+      "kind": "answerable",
+      "latency_ms": 2.9711999995925,
+      "question": "Between which hours does badge access to the robot lab work on weekdays?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/lab-access",
+        "northwind/safety-incidents",
+        "avalon/noise-ordinance"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Testing any robotic arm with a payload above 20 kg requires two trained people in the lab.",
+      "citations": [
+        "northwind/lab-access#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.8228,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "two trained people"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q023",
+      "kind": "answerable",
+      "latency_ms": 2.6995999996870523,
+      "question": "How many people must be present to test a robotic arm with a payload above 20 kg?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/lab-access",
+        "northwind/pto-policy-2023",
+        "aurora/instruments",
+        "aurora/spacecraft-bus",
+        "northwind/pto-policy-2025"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.4282,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q024",
+      "kind": "answerable",
+      "latency_ms": 2.0472999985940987,
+      "question": "In which months do performance reviews take place?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/performance-reviews",
+        "helixdb/helix-performance-tuning",
+        "helixdb/helix-backups"
+      ],
+      "rr": 1.0,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "Ratings use a 1 to 5 scale, where 3 means fully meets expectations.",
+      "citations": [
+        "northwind/performance-reviews#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6211,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "fully meets expectations"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q025",
+      "kind": "answerable",
+      "latency_ms": 1.8880999996326864,
+      "question": "What does a performance rating of 3 mean?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/performance-reviews",
+        "helixdb/helix-performance-tuning",
+        "helixdb/helix-troubleshooting"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Promotion decisions are made only in the October cycle.",
+      "citations": [
+        "northwind/performance-reviews#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "October cycle"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q026",
+      "kind": "answerable",
+      "latency_ms": 1.2116999987483723,
+      "question": "In which review cycle are promotion decisions made?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/performance-reviews",
+        "northwind/equipment-refresh",
+        "northwind/travel-booking",
+        "northwind/safety-incidents"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Each employee has a learning budget of $1,500 per year for courses, books, and conferences. Employees may spend up to 4 working hours per month on approved learning. Conference travel is paid from the travel budget, not the learning budget.",
+      "citations": [
+        "northwind/learning-budget#0",
+        "northwind/learning-budget#1",
+        "northwind/learning-budget#1"
+      ],
+      "cited_sentences": 3,
+      "confidence": 0.6368,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.5,
+      "facts_found": [
+        "$1,500"
+      ],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q027",
+      "kind": "answerable",
+      "latency_ms": 2.0724999994854443,
+      "question": "How big is the yearly learning budget per employee?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 3,
+      "retrieved_docs": [
+        "northwind/learning-budget",
+        "aurora/budget",
+        "northwind/pto-policy-2025",
+        "northwind/safety-incidents"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "dev"
+    },
+    {
+      "answer": "Spending above $300 needs manager approval before purchase.",
+      "citations": [
+        "northwind/learning-budget#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7405,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$300"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q028",
+      "kind": "answerable",
+      "latency_ms": 1.5337999993789708,
+      "question": "Above what amount does learning spending need manager approval?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/learning-budget",
+        "northwind/finance-faq-2022",
+        "northwind/expenses",
+        "northwind/lab-access"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Company laptops are refreshed every 3 years.",
+      "citations": [
+        "northwind/equipment-refresh#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "every 3 years"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q029",
+      "kind": "answerable",
+      "latency_ms": 1.4437999998335727,
+      "question": "How often are company laptops refreshed?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/equipment-refresh",
+        "northwind/holidays-2025",
+        "northwind/onboarding"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Engineers working on simulation may request workstations with 64 GB of memory.",
+      "citations": [
+        "northwind/equipment-refresh#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "64 GB"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q030",
+      "kind": "answerable",
+      "latency_ms": 1.930099999299273,
+      "question": "How much memory can simulation engineers request for a workstation?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/equipment-refresh",
+        "northwind/pto-policy-2025",
+        "helixdb/helix-config-reference",
+        "aurora/safe-mode-events"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Employees may accept gifts from vendors worth less than $50.",
+      "citations": [
+        "northwind/code-of-conduct#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6043,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$50"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q031",
+      "kind": "answerable",
+      "latency_ms": 2.779700000246521,
+      "question": "What is the maximum value of a vendor gift that employees may accept?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/code-of-conduct",
+        "helixdb/helix-release-notes-3-1",
+        "helixdb/helix-query-language",
+        "northwind/expenses",
+        "avalon/ferry-service"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Northwind Robotics observes 11 paid company holidays in 2025.",
+      "citations": [
+        "northwind/holidays-2025#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "11 paid company holidays"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q032",
+      "kind": "answerable",
+      "latency_ms": 2.1019999985583127,
+      "question": "How many paid company holidays does Northwind observe in 2025?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/holidays-2025",
+        "northwind/pto-policy-2025"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.5204,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q033",
+      "kind": "answerable",
+      "latency_ms": 0.9497999999439344,
+      "question": "When does the winter shutdown take place?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/holidays-2025",
+        "helixdb/helix-backups",
+        "helixdb/helix-performance-tuning",
+        "avalon/library"
+      ],
+      "rr": 1.0,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "Data files are stored in /var/lib/helix2. HelixDB 2.x requires at least 4 GB of RAM and a 64-bit Linux kernel. HelixDB 2.x uses asynchronous primary-replica replication.",
+      "citations": [
+        "helixdb/helix2-install#0",
+        "helixdb/helix2-install#0",
+        "helixdb/helix2-replication#0"
+      ],
+      "cited_sentences": 3,
+      "confidence": 0.7627,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "/var/lib/helix2"
+      ],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q034",
+      "kind": "answerable",
+      "latency_ms": 2.976699999635457,
+      "question": "Where does HelixDB 2.x keep its data files?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix2-install",
+        "helixdb/helix3-install",
+        "helixdb/helix2-replication"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "dev"
+    },
+    {
+      "answer": "Snapshots are created with the helix snapshot command.",
+      "citations": [
+        "helixdb/helix-backups#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.816,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "helix snapshot"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q035",
+      "kind": "answerable",
+      "latency_ms": 1.9162000007781899,
+      "question": "Which command creates a HelixDB snapshot?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-backups",
+        "helixdb/helix-faq-2023",
+        "helixdb/helix2-install",
+        "helixdb/helix2-replication",
+        "helixdb/helix-security"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.4183,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q036",
+      "kind": "answerable",
+      "latency_ms": 1.3213000001996988,
+      "question": "Which option controls how long snapshots are retained?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "helixdb/helix-backups",
+        "helixdb/helix-config-reference",
+        "helixdb/helix-security"
+      ],
+      "rr": 1.0,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The server must be stopped during a restore.",
+      "citations": [
+        "helixdb/helix-backups#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "must be stopped"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q037",
+      "kind": "answerable",
+      "latency_ms": 1.4466000011452707,
+      "question": "Does the server have to be stopped while restoring a snapshot?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-backups",
+        "helixdb/helix-faq-2023",
+        "northwind/safety-incidents",
+        "helixdb/helix3-install"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The cache_size_mb option defaults to 512.",
+      "citations": [
+        "helixdb/helix-config-reference#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7976,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "512"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q038",
+      "kind": "answerable",
+      "latency_ms": 1.886000000013155,
+      "question": "What is the default value of cache_size_mb?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-config-reference",
+        "helixdb/helix-release-notes-3-1",
+        "helixdb/helix-query-language",
+        "helixdb/helix3-install",
+        "helixdb/helix2-install"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The max_connections option defaults to 1000 client connections.",
+      "citations": [
+        "helixdb/helix-config-reference#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7876,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "1000"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q039",
+      "kind": "answerable",
+      "latency_ms": 2.6431999995111255,
+      "question": "How many client connections does max_connections allow by default?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-config-reference",
+        "helixdb/helix-troubleshooting",
+        "northwind/passwords-and-mfa",
+        "helixdb/helix-upgrade-guide",
+        "helixdb/helix-faq-2023"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Setting it to always flushes every write to disk. The wal_sync option controls durability and defaults to batch. The wal_sync value none is deprecated and will be removed in 3.2.",
+      "citations": [
+        "helixdb/helix-config-reference#1",
+        "helixdb/helix-config-reference#1",
+        "helixdb/helix-release-notes-3-1#0"
+      ],
+      "cited_sentences": 3,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "flushes every write to disk"
+      ],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q040",
+      "kind": "answerable",
+      "latency_ms": 3.7215000011201482,
+      "question": "What happens when wal_sync is set to always?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix-config-reference",
+        "helixdb/helix-release-notes-3-1",
+        "helixdb/helix-query-language",
+        "helixdb/helix-backups"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "dev"
+    },
+    {
+      "answer": "A single query can join at most 3 collections. HQL queries start with the FIND keyword followed by a collection name and an optional WHERE clause.",
+      "citations": [
+        "helixdb/helix-query-language#0",
+        "helixdb/helix-query-language#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "at most 3 collections"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q041",
+      "kind": "answerable",
+      "latency_ms": 1.814100000046892,
+      "question": "How many collections can a single HQL query join?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix-query-language",
+        "avalon/recycling",
+        "avalon/transit-fares-2025"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "Results are capped at 10,000 rows unless a LIMIT clause sets a different value.",
+      "citations": [
+        "helixdb/helix-query-language#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6267,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "10,000 rows"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q042",
+      "kind": "answerable",
+      "latency_ms": 1.1360000007698545,
+      "question": "How many rows does an HQL query return when no LIMIT is given?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-query-language",
+        "northwind/equipment-refresh",
+        "avalon/library",
+        "avalon/bike-share"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Error HX-104 means a node lost its lease.",
+      "citations": [
+        "helixdb/helix-troubleshooting#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7433,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q043",
+      "kind": "answerable",
+      "latency_ms": 0.9711000002425862,
+      "question": "What usually causes error HX-104?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-troubleshooting",
+        "avalon/water-advisory-2025"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Error HX-221 means the node switched to read-only mode because disk usage passed 95 percent.",
+      "citations": [
+        "helixdb/helix-troubleshooting#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "95 percent"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q044",
+      "kind": "answerable",
+      "latency_ms": 1.8666000014491146,
+      "question": "At what disk usage does a node switch to read-only mode?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-troubleshooting",
+        "helixdb/helix-performance-tuning",
+        "aurora/safe-mode-events"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Error HX-310 is returned when max_connections is reached.",
+      "citations": [
+        "helixdb/helix-troubleshooting#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.8286,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "HX-310"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q045",
+      "kind": "answerable",
+      "latency_ms": 1.3722000003326684,
+      "question": "Which error is returned when the connection limit is reached?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-troubleshooting",
+        "helixdb/helix-config-reference",
+        "northwind/equipment-refresh",
+        "aurora/plumes"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Certificates are rotated with the helix certs rotate command. TLS is enabled by default in HelixDB 3.x.",
+      "citations": [
+        "helixdb/helix-security#0",
+        "helixdb/helix-security#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "helix certs rotate"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q046",
+      "kind": "answerable",
+      "latency_ms": 2.087299999402603,
+      "question": "How are TLS certificates rotated in HelixDB?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix-security",
+        "aurora/magnetometer-results",
+        "helixdb/helix-release-notes-3-1",
+        "helixdb/helix-faq-2023",
+        "helixdb/helix3-replication"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "dev"
+    },
+    {
+      "answer": "Access control uses three built-in roles: reader, writer, and admin.",
+      "citations": [
+        "helixdb/helix-security#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "reader, writer, and admin"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q047",
+      "kind": "answerable",
+      "latency_ms": 2.7269000001979293,
+      "question": "What are the built-in access control roles?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-security",
+        "northwind/lab-access",
+        "helixdb/helix-licensing"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Clusters must be upgraded to version 2.9 before moving to 3.x.",
+      "citations": [
+        "helixdb/helix-upgrade-guide#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.8399,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "2.9"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q048",
+      "kind": "answerable",
+      "latency_ms": 1.8278999996255152,
+      "question": "Which version must a cluster run before it can be upgraded to 3.x?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-upgrade-guide",
+        "helixdb/helix3-replication",
+        "helixdb/helix-faq-2023"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The upgrade requires a full cluster restart, so plan a maintenance window of about 30 minutes.",
+      "citations": [
+        "helixdb/helix-upgrade-guide#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "30 minutes"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q049",
+      "kind": "answerable",
+      "latency_ms": 1.6804999995656544,
+      "question": "How long a maintenance window should be planned for the 3.x upgrade?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-upgrade-guide",
+        "helixdb/helix3-replication",
+        "helixdb/helix3-install"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "HelixDB 3.1 adds a vector index for similarity search over embedding fields.",
+      "citations": [
+        "helixdb/helix-release-notes-3-1#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7033,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "vector index"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q050",
+      "kind": "answerable",
+      "latency_ms": 1.6496999996888917,
+      "question": "What new feature does HelixDB 3.1 introduce?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-release-notes-3-1",
+        "helixdb/helix3-replication",
+        "helixdb/helix-security",
+        "northwind/onboarding"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The wal_sync value none is deprecated and will be removed in 3.2.",
+      "citations": [
+        "helixdb/helix-release-notes-3-1#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "value none is deprecated"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q051",
+      "kind": "answerable",
+      "latency_ms": 1.1876000007760013,
+      "question": "Which wal_sync value is deprecated?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-release-notes-3-1",
+        "helixdb/helix-config-reference",
+        "helixdb/helix-query-language"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The community edition is released under the Apache 2.0 license and includes replication and snapshots.",
+      "citations": [
+        "helixdb/helix-licensing#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.8669,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "Apache 2.0"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q052",
+      "kind": "answerable",
+      "latency_ms": 1.969900000403868,
+      "question": "Under which license is the HelixDB community edition released?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-licensing",
+        "helixdb/helix-release-notes-3-1",
+        "avalon/dog-licensing",
+        "avalon/community-gardens"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Each node exposes Prometheus metrics on port 9464 at the /metrics path.",
+      "citations": [
+        "helixdb/helix-monitoring#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "9464"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q053",
+      "kind": "answerable",
+      "latency_ms": 1.3887000004615402,
+      "question": "On which port are the Prometheus metrics exposed?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-monitoring",
+        "helixdb/helix-upgrade-guide",
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The helix_replication_lag_seconds metric should trigger an alert when it stays above 30 seconds.",
+      "citations": [
+        "helixdb/helix-monitoring#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7627,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "30 seconds"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q054",
+      "kind": "answerable",
+      "latency_ms": 1.527899999928195,
+      "question": "When should replication lag raise an alert?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-monitoring",
+        "avalon/emergency-alerts",
+        "helixdb/helix3-replication",
+        "helixdb/helix2-replication"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The compaction_threads option defaults to 2 and can be raised on machines with many cores.",
+      "citations": [
+        "helixdb/helix-performance-tuning#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7802,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "defaults to 2"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q055",
+      "kind": "answerable",
+      "latency_ms": 1.6451999999844702,
+      "question": "How many compaction threads are used by default?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-performance-tuning",
+        "northwind/holidays-2025",
+        "northwind/sick-leave",
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "HelixDB servers are supported on Linux only.",
+      "citations": [
+        "helixdb/helix-faq-2023#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "Linux only"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q056",
+      "kind": "answerable",
+      "latency_ms": 3.817400000116322,
+      "question": "Can HelixDB servers run on Windows?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-faq-2023",
+        "helixdb/helix3-install",
+        "helixdb/helix2-install",
+        "helixdb/helix-release-notes-3-1"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The enterprise edition adds audit logging, custom roles, and 24/7 support.",
+      "citations": [
+        "helixdb/helix-licensing#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7646,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "audit logging"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q057",
+      "kind": "answerable",
+      "latency_ms": 1.6875999990588753,
+      "question": "Which features does the enterprise edition add?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-licensing",
+        "helixdb/helix-release-notes-3-1",
+        "helixdb/helix-security",
+        "aurora/extended-mission"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The green bin is for food scraps and yard waste.",
+      "citations": [
+        "avalon/recycling#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7046,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "green bin"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q058",
+      "kind": "answerable",
+      "latency_ms": 0.6431000001612119,
+      "question": "Which bin do food scraps go in?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/recycling"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Collection is on Tuesdays in the North district and on Thursdays in the South district.",
+      "citations": [
+        "avalon/recycling#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6917,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "Thursdays in the South district"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q059",
+      "kind": "answerable",
+      "latency_ms": 2.0714000002044486,
+      "question": "On which day is recycling picked up in the South district?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/recycling",
+        "aurora/ice-shell-2030",
+        "aurora/extended-mission",
+        "aurora/plumes"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Glass is not collected at the curb.",
+      "citations": [
+        "avalon/recycling#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "Glass is not collected at the curb"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q060",
+      "kind": "answerable",
+      "latency_ms": 0.7105000004230533,
+      "question": "Is glass collected at the curb?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/recycling",
+        "northwind/lab-access"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "A residential parking permit costs $85 per year and is valid for one vehicle.",
+      "citations": [
+        "avalon/parking-permits#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$85 per year"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q061",
+      "kind": "answerable",
+      "latency_ms": 1.5592999989166856,
+      "question": "How much does a residential parking permit cost?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/parking-permits",
+        "avalon/snow-emergency",
+        "aurora/budget",
+        "avalon/noise-ordinance"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Each permit holder may print up to 20 visitor passes per month.",
+      "citations": [
+        "avalon/parking-permits#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "20 visitor passes"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q062",
+      "kind": "answerable",
+      "latency_ms": 1.8412999997963198,
+      "question": "How many visitor passes can a permit holder print each month?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/parking-permits",
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024",
+        "avalon/library",
+        "helixdb/helix3-install"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "A library card holder can borrow up to 30 items at a time. The library does not charge late fines, but lost items must be paid for.",
+      "citations": [
+        "avalon/library#0",
+        "avalon/library#1"
+      ],
+      "cited_sentences": 2,
+      "confidence": 0.7369,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.5,
+      "facts_found": [
+        "30 items"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q063",
+      "kind": "answerable",
+      "latency_ms": 0.8769000014581252,
+      "question": "How many items can someone borrow from Harbor Library at once?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "avalon/library"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "dev"
+    },
+    {
+      "answer": "The standard loan period is 21 days.",
+      "citations": [
+        "avalon/library#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "21 days"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q064",
+      "kind": "answerable",
+      "latency_ms": 1.0211000007984694,
+      "question": "How long is the standard library loan period?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/library",
+        "helixdb/helix-backups"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The library does not charge late fines, but lost items must be paid for.",
+      "citations": [
+        "avalon/library#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "does not charge late fines"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q065",
+      "kind": "answerable",
+      "latency_ms": 0.869800000145915,
+      "question": "Does Harbor Library charge late fines?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/library",
+        "avalon/property-tax",
+        "northwind/expenses"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The boil-water advisory for the Eastshore district was lifted on March 18, 2025, after two rounds of clean test results.",
+      "citations": [
+        "avalon/water-advisory-2025#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "March 18, 2025"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q066",
+      "kind": "answerable",
+      "latency_ms": 3.0779000007896684,
+      "question": "When was the Eastshore boil-water advisory lifted?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/water-advisory-2025",
+        "avalon/emergency-alerts",
+        "aurora/plumes"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The boil-water advisory for the Eastshore district was lifted on March 18, 2025, after two rounds of clean test results. The advisory was issued after a water main break on Ridley Avenue.",
+      "citations": [
+        "avalon/water-advisory-2025#0",
+        "avalon/water-advisory-2025#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "water main break"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q067",
+      "kind": "answerable",
+      "latency_ms": 2.416899998934241,
+      "question": "What caused the Eastshore water advisory?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "avalon/water-advisory-2025",
+        "avalon/emergency-alerts",
+        "aurora/plumes"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "dev"
+    },
+    {
+      "answer": "The ferry to Gull Island departs every 40 minutes from Pier 3.",
+      "citations": [
+        "avalon/ferry-service#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "every 40 minutes"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q068",
+      "kind": "answerable",
+      "latency_ms": 1.176899999336456,
+      "question": "How often does the ferry to Gull Island depart?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/ferry-service"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The last ferry back to the mainland leaves at 22:30.",
+      "citations": [
+        "avalon/ferry-service#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6967,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "22:30"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q069",
+      "kind": "answerable",
+      "latency_ms": 1.684499999100808,
+      "question": "What time does the last ferry return to the mainland?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/ferry-service",
+        "northwind/equipment-refresh",
+        "avalon/bike-share",
+        "helixdb/helix-troubleshooting",
+        "aurora/trajectory"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Quiet hours run from 22:00 to 07:00 on weekdays and from 23:00 to 08:00 on weekends.",
+      "citations": [
+        "avalon/noise-ordinance#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "23:00 to 08:00"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q070",
+      "kind": "answerable",
+      "latency_ms": 1.6823999994812766,
+      "question": "What are the quiet hours on weekends?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/noise-ordinance",
+        "northwind/lab-access",
+        "northwind/remote-work",
+        "northwind/travel-booking",
+        "avalon/snow-emergency"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Construction work is permitted only between 08:00 and 18:00 from Monday to Saturday.",
+      "citations": [
+        "avalon/noise-ordinance#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "08:00 and 18:00"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q071",
+      "kind": "answerable",
+      "latency_ms": 1.6157000009116018,
+      "question": "During which hours is construction work permitted?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/noise-ordinance",
+        "northwind/remote-work",
+        "avalon/parking-permits",
+        "northwind/learning-budget"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The annual fee is $25, or $10 for spayed or neutered dogs.",
+      "citations": [
+        "avalon/dog-licensing#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$10"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q072",
+      "kind": "answerable",
+      "latency_ms": 0.9089999985008035,
+      "question": "How much is the license fee for a neutered dog?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/dog-licensing",
+        "helixdb/helix-licensing"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "A snow emergency is declared when at least 10 cm of snow is forecast within 24 hours.",
+      "citations": [
+        "avalon/snow-emergency#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7487,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "10 cm"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q073",
+      "kind": "answerable",
+      "latency_ms": 1.308499999140622,
+      "question": "How much forecast snow triggers a snow emergency?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/snow-emergency",
+        "avalon/emergency-alerts",
+        "aurora/safe-mode-events",
+        "helixdb/helix-monitoring"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Property tax is paid in two installments, due on March 31 and September 30.",
+      "citations": [
+        "avalon/property-tax#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "March 31 and September 30"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q074",
+      "kind": "answerable",
+      "latency_ms": 0.7345000012719538,
+      "question": "When are the property tax installments due?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/property-tax"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Late payments are charged a penalty of 1.5 percent per month on the unpaid balance. Property tax is paid in two installments, due on March 31 and September 30.",
+      "citations": [
+        "avalon/property-tax#0",
+        "avalon/property-tax#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 0.8276,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "1.5 percent per month"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q075",
+      "kind": "answerable",
+      "latency_ms": 3.0833000000711763,
+      "question": "What penalty applies to late property tax payments?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "avalon/property-tax",
+        "avalon/parking-permits",
+        "northwind/expenses",
+        "avalon/library"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "Each community garden plot measures 3 by 6 meters and costs $40 per growing season.",
+      "citations": [
+        "avalon/community-gardens#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "3 by 6 meters"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q076",
+      "kind": "answerable",
+      "latency_ms": 1.0542999989411328,
+      "question": "How large is a community garden plot?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/community-gardens",
+        "helixdb/helix-licensing"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "An AvalonCycle membership costs $15 per month and includes unlimited rides of up to 30 minutes. Electric bikes cost an extra $0.15 per minute on top of the membership.",
+      "citations": [
+        "avalon/bike-share#0",
+        "avalon/bike-share#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$15 per month"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q077",
+      "kind": "answerable",
+      "latency_ms": 1.7479999987699557,
+      "question": "What does an AvalonCycle membership cost?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "avalon/bike-share",
+        "aurora/budget",
+        "avalon/parking-permits",
+        "avalon/transit-fares-2025"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "Residents can receive emergency text messages by texting AVALON to 55123.",
+      "citations": [
+        "avalon/emergency-alerts#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "AVALON to 55123"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q078",
+      "kind": "answerable",
+      "latency_ms": 1.3343999999051448,
+      "question": "How can residents sign up for emergency text alerts?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/emergency-alerts",
+        "avalon/snow-emergency",
+        "helixdb/helix-monitoring",
+        "avalon/water-advisory-2025"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The city council meets on the second and fourth Tuesday of each month at 18:30 in the City Hall chamber.",
+      "citations": [
+        "avalon/city-council#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "second and fourth Tuesday"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q079",
+      "kind": "answerable",
+      "latency_ms": 1.2063000012858538,
+      "question": "When does the city council meet?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/city-council",
+        "northwind/performance-reviews",
+        "northwind/travel-booking",
+        "avalon/dog-licensing"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Each speaker may address the council for up to 3 minutes during public comment.",
+      "citations": [
+        "avalon/city-council#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7494,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "3 minutes"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q080",
+      "kind": "answerable",
+      "latency_ms": 0.8765000002313172,
+      "question": "How long may each speaker talk during public comment at council?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/city-council",
+        "aurora/data-archive"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Children under 12 ride free.",
+      "citations": [
+        "avalon/transit-fares-2025#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7807,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "Children under 12 ride free"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q081",
+      "kind": "answerable",
+      "latency_ms": 1.363199999104836,
+      "question": "Do children ride public transit for free?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024",
+        "avalon/city-council",
+        "helixdb/helix-security"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "A monthly pass costs $95. The ferry accepts transit passes. A day pass costs $7.",
+      "citations": [
+        "avalon/transit-fares-2025#0",
+        "avalon/transit-fares-2024#0",
+        "avalon/ferry-service#0",
+        "avalon/transit-fares-2024#0"
+      ],
+      "cited_sentences": 3,
+      "confidence": 1.0,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$95"
+      ],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q082",
+      "kind": "answerable",
+      "latency_ms": 2.782100000331411,
+      "question": "How much is a monthly transit pass?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 3,
+      "retrieved_docs": [
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024",
+        "avalon/ferry-service",
+        "helixdb/helix-security"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "dev"
+    },
+    {
+      "answer": "Aurora-7 launched on September 14, 2022, on a heavy-lift rocket from the Kourou spaceport. Aurora-7 had a launch mass of 2,150 kg, including 1,100 kg of propellant. Aurora-7 has entered safe mode three times since launch.",
+      "citations": [
+        "aurora/mission-overview#0",
+        "aurora/spacecraft-bus#0",
+        "aurora/safe-mode-events#0"
+      ],
+      "cited_sentences": 3,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "September 14, 2022"
+      ],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q083",
+      "kind": "answerable",
+      "latency_ms": 5.156400000487338,
+      "question": "When did Aurora-7 launch?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/mission-overview",
+        "aurora/spacecraft-bus",
+        "aurora/safe-mode-events",
+        "aurora/extended-mission",
+        "aurora/team"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "test"
+    },
+    {
+      "answer": "Aurora-7 is a robotic probe sent to study Tethra, an icy moon of the gas giant Velun, and to decide whether Tethra could host life.",
+      "citations": [
+        "aurora/mission-overview#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "Tethra"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q084",
+      "kind": "answerable",
+      "latency_ms": 1.956899999640882,
+      "question": "Which moon is the Aurora-7 probe studying?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/mission-overview",
+        "aurora/extended-mission",
+        "aurora/safe-mode-events",
+        "aurora/power-system"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The probe entered orbit around Velun in August 2028 after a six-year cruise.",
+      "citations": [
+        "aurora/mission-overview#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "August 2028"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q085",
+      "kind": "answerable",
+      "latency_ms": 1.351000000795466,
+      "question": "When did the probe enter orbit around Velun?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/mission-overview",
+        "aurora/trajectory",
+        "aurora/magnetometer-results",
+        "aurora/safe-mode-events",
+        "aurora/extended-mission"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "Aurora-7 carries five science instruments: the TIDE ice-penetrating radar, the SPECTRA-IR infrared spectrometer, the MAGNA magnetometer, a wide-angle camera, and a dust analyzer.",
+      "citations": [
+        "aurora/instruments#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6979,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "five science instruments"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q086",
+      "kind": "answerable",
+      "latency_ms": 2.1914999997534323,
+      "question": "How many science instruments are on board Aurora-7?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/instruments",
+        "aurora/team",
+        "aurora/budget",
+        "aurora/data-archive"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.5275,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q087",
+      "kind": "answerable",
+      "latency_ms": 1.6917000011744676,
+      "question": "How deep into the ice can the TIDE radar see?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "aurora/instruments",
+        "aurora/ice-shell-2030",
+        "aurora/ice-shell-2029",
+        "aurora/magnetometer-results"
+      ],
+      "rr": 1.0,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "Aurora-7 is powered by two solar arrays with a combined area of 42 square meters.",
+      "citations": [
+        "aurora/power-system#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7314,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q088",
+      "kind": "answerable",
+      "latency_ms": 1.2451000002329238,
+      "question": "How much power do the solar arrays generate at Velun?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/power-system",
+        "aurora/magnetometer-results",
+        "aurora/extended-mission"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "At Velun, a one-way radio signal takes about 52 minutes to reach Earth.",
+      "citations": [
+        "aurora/communications#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.849,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "52 minutes"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q089",
+      "kind": "answerable",
+      "latency_ms": 1.9660999987536343,
+      "question": "How long does a radio signal take to travel from Velun to Earth?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/communications",
+        "aurora/trajectory",
+        "aurora/ice-shell-2030",
+        "northwind/travel-booking",
+        "northwind/finance-faq-2022"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.2873,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q090",
+      "kind": "answerable",
+      "latency_ms": 1.3199000004533445,
+      "question": "Which planet did Aurora-7 fly past in 2023?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "aurora/trajectory",
+        "aurora/safe-mode-events",
+        "aurora/mission-overview",
+        "aurora/extended-mission",
+        "aurora/team"
+      ],
+      "rr": 1.0,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "Aurora-7 detected a water plume rising from the south pole of Tethra.",
+      "citations": [
+        "aurora/plumes#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7312,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q091",
+      "kind": "answerable",
+      "latency_ms": 4.588199999489007,
+      "question": "How high does the plume on Tethra rise?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/plumes",
+        "aurora/extended-mission",
+        "aurora/ice-shell-2030",
+        "aurora/ice-shell-2029"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The dust analyzer found sodium chloride and silica grains in the plume, which point to contact between ocean water and rock.",
+      "citations": [
+        "aurora/plumes#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7443,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "sodium chloride and silica"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q092",
+      "kind": "answerable",
+      "latency_ms": 1.6310999999404885,
+      "question": "What did the dust analyzer detect in the plume?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/plumes",
+        "aurora/instruments",
+        "aurora/magnetometer-results",
+        "aurora/extended-mission"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The principal investigator of Aurora-7 is Dr. Imani Okafor.",
+      "citations": [
+        "aurora/team#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "Dr. Imani Okafor"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q093",
+      "kind": "answerable",
+      "latency_ms": 1.246499999979278,
+      "question": "Who is the principal investigator of the mission?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/team",
+        "aurora/extended-mission",
+        "aurora/mission-overview",
+        "aurora/budget"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "Aurora-7 has entered safe mode three times since launch.",
+      "citations": [
+        "aurora/safe-mode-events#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6918,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "three times"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q094",
+      "kind": "answerable",
+      "latency_ms": 1.8942999995488208,
+      "question": "How many times has Aurora-7 gone into safe mode?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/safe-mode-events",
+        "aurora/mission-overview",
+        "aurora/team",
+        "aurora/budget"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Aurora-7 science data are released to the public archive 6 months after they are received on Earth.",
+      "citations": [
+        "aurora/data-archive#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7481,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "6 months"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q095",
+      "kind": "answerable",
+      "latency_ms": 1.7437000005884329,
+      "question": "How long after arriving on Earth are the science data released to the public?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/data-archive",
+        "avalon/city-council",
+        "helixdb/helix-release-notes-3-1",
+        "aurora/instruments"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "MAGNA detected a magnetic field induced by Velun's rotating field, which indicates a salty liquid ocean under Tethra's ice. After reprocessing the TIDE radar data, the team estimates that Tethra's ice shell is 24 km thick on average. Preliminary TIDE radar soundings estimate that Tethra's ice shell is 18 km thick on average.",
+      "citations": [
+        "aurora/magnetometer-results#0",
+        "aurora/ice-shell-2030#0",
+        "aurora/ice-shell-2029#0"
+      ],
+      "cited_sentences": 3,
+      "confidence": 0.5815,
+      "contradictions": 1,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q096",
+      "kind": "answerable",
+      "latency_ms": 3.0445000011241063,
+      "question": "How deep is the ocean beneath Tethra's ice estimated to be?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/magnetometer-results",
+        "aurora/ice-shell-2030",
+        "aurora/ice-shell-2029",
+        "aurora/plumes"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "dev"
+    },
+    {
+      "answer": "The extended mission adds 40 more flybys of Tethra, focusing on the south polar plume.",
+      "citations": [
+        "aurora/extended-mission#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7174,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "40 more flybys"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q097",
+      "kind": "answerable",
+      "latency_ms": 2.1679000001313398,
+      "question": "How many additional flybys does the extended mission add?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/extended-mission",
+        "aurora/magnetometer-results",
+        "aurora/mission-overview",
+        "aurora/ice-shell-2030"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "Aurora-7 had a launch mass of 2,150 kg, including 1,100 kg of propellant.",
+      "citations": [
+        "aurora/spacecraft-bus#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "2,150 kg"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q098",
+      "kind": "answerable",
+      "latency_ms": 2.303600000232109,
+      "question": "What was the launch mass of the spacecraft?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/spacecraft-bus",
+        "aurora/mission-overview",
+        "aurora/safe-mode-events",
+        "aurora/budget"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The total cost of Aurora-7 through the primary mission is $1.2 billion.",
+      "citations": [
+        "aurora/budget#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$1.2 billion"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q099",
+      "kind": "answerable",
+      "latency_ms": 2.041800000370131,
+      "question": "What is the total cost of Aurora-7?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/budget",
+        "aurora/safe-mode-events",
+        "aurora/mission-overview",
+        "aurora/team",
+        "aurora/power-system"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The mission is operated by the Kepler Applied Physics Laboratory. The total cost of Aurora-7 through the primary mission is $1.2 billion.",
+      "citations": [
+        "aurora/team#0",
+        "aurora/budget#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 0.6672,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "Kepler Applied Physics Laboratory"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q100",
+      "kind": "answerable",
+      "latency_ms": 2.0631000006687827,
+      "question": "Which organisation operates the Aurora-7 mission?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/team",
+        "aurora/extended-mission",
+        "aurora/mission-overview",
+        "aurora/budget"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "The orbit insertion burn lasted 96 minutes.",
+      "citations": [
+        "aurora/trajectory#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "96 minutes"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q101",
+      "kind": "answerable",
+      "latency_ms": 1.2537999991764082,
+      "question": "How long did the orbit insertion burn last?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/trajectory",
+        "aurora/magnetometer-results",
+        "avalon/ferry-service",
+        "aurora/spacecraft-bus",
+        "aurora/mission-overview"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "At the end of the mission the probe will be crashed into Velun to avoid contaminating Tethra.",
+      "citations": [
+        "aurora/extended-mission#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6397,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "crashed into Velun"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q102",
+      "kind": "answerable",
+      "latency_ms": 1.3496000010491116,
+      "question": "How will the probe be disposed of at the end of the mission?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/extended-mission",
+        "aurora/mission-overview",
+        "avalon/bike-share",
+        "aurora/safe-mode-events"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "HelixDB 3.x requires at least 8 GB of RAM and a 64-bit Linux kernel.",
+      "citations": [
+        "helixdb/helix3-install#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.5526,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "8 GB"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q103",
+      "kind": "near_duplicate",
+      "latency_ms": 1.9620000002760207,
+      "question": "How much RAM does HelixDB 3.x need at minimum?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix3-install",
+        "helixdb/helix3-replication",
+        "helixdb/helix2-install"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "HelixDB 2.x requires at least 4 GB of RAM and a 64-bit Linux kernel. HelixDB 2.x uses asynchronous primary-replica replication.",
+      "citations": [
+        "helixdb/helix2-install#0",
+        "helixdb/helix2-replication#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 0.7288,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "4 GB"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q104",
+      "kind": "near_duplicate",
+      "latency_ms": 2.7302999988023657,
+      "question": "How much memory does HelixDB 2.x require?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix2-install",
+        "helixdb/helix2-replication",
+        "helixdb/helix-upgrade-guide",
+        "helixdb/helix3-install"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "After installation the server listens on port 7410 by default.",
+      "citations": [
+        "helixdb/helix3-install#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "7410"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q105",
+      "kind": "near_duplicate",
+      "latency_ms": 4.418300000907038,
+      "question": "What port does HelixDB 3.x listen on by default?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix3-install",
+        "helixdb/helix2-install",
+        "helixdb/helix3-replication",
+        "helixdb/helix-upgrade-guide"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "HelixDB 2.x requires at least 4 GB of RAM and a 64-bit Linux kernel. After installation the server listens on port 7400 by default. HelixDB 2.x uses asynchronous primary-replica replication.",
+      "citations": [
+        "helixdb/helix2-install#0",
+        "helixdb/helix2-install#0",
+        "helixdb/helix2-replication#0"
+      ],
+      "cited_sentences": 3,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "7400"
+      ],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q106",
+      "kind": "near_duplicate",
+      "latency_ms": 3.889399999025045,
+      "question": "What is the default port of HelixDB 2.x?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix2-install",
+        "helixdb/helix-upgrade-guide",
+        "helixdb/helix2-replication",
+        "helixdb/helix3-install"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "test"
+    },
+    {
+      "answer": "HelixDB 2.x uses asynchronous primary-replica replication.",
+      "citations": [
+        "helixdb/helix2-replication#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.5769,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q107",
+      "kind": "near_duplicate",
+      "latency_ms": 2.5931000000127824,
+      "question": "What is the maximum number of replicas per primary in HelixDB 2.x?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix2-replication",
+        "helixdb/helix2-install",
+        "helixdb/helix3-replication",
+        "helixdb/helix-upgrade-guide"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "A cluster supports at most 7 voting replicas.",
+      "citations": [
+        "helixdb/helix3-replication#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "7 voting replicas"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q108",
+      "kind": "near_duplicate",
+      "latency_ms": 2.282599998579826,
+      "question": "How many voting replicas can a HelixDB 3.x cluster have?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix3-replication",
+        "helixdb/helix2-replication",
+        "helixdb/helix3-install"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "HelixDB 2.x uses asynchronous primary-replica replication. HelixDB 2.x requires at least 4 GB of RAM and a 64-bit Linux kernel. Failover is manual.",
+      "citations": [
+        "helixdb/helix2-replication#0",
+        "helixdb/helix2-install#0",
+        "helixdb/helix2-replication#0"
+      ],
+      "cited_sentences": 3,
+      "confidence": 0.8245,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "Failover is manual"
+      ],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q109",
+      "kind": "near_duplicate",
+      "latency_ms": 4.156200000579702,
+      "question": "Is failover automatic in HelixDB 2.x?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix2-replication",
+        "helixdb/helix3-replication",
+        "helixdb/helix2-install",
+        "helixdb/helix-upgrade-guide"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "test"
+    },
+    {
+      "answer": "A new leader is elected within 10 seconds after the old leader stops responding.",
+      "citations": [
+        "helixdb/helix3-replication#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "within 10 seconds"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q110",
+      "kind": "near_duplicate",
+      "latency_ms": 3.978400000050897,
+      "question": "How quickly is a new leader elected in HelixDB 3.x?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix3-replication",
+        "helixdb/helix3-install",
+        "helixdb/helix-security"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Start the service with systemctl start helixd.",
+      "citations": [
+        "helixdb/helix3-install#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "systemctl start helixd"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q111",
+      "kind": "near_duplicate",
+      "latency_ms": 1.7210000005434267,
+      "question": "How do you start the HelixDB 3.x service?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix3-install",
+        "helixdb/helix2-install",
+        "helixdb/helix3-replication"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "HelixDB 3.x uses Raft consensus replication. HelixDB 3.x requires at least 8 GB of RAM and a 64-bit Linux kernel. A cluster supports at most 7 voting replicas.",
+      "citations": [
+        "helixdb/helix3-replication#0",
+        "helixdb/helix3-install#0",
+        "helixdb/helix3-replication#0"
+      ],
+      "cited_sentences": 3,
+      "confidence": 0.6036,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.5,
+      "facts_found": [],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q112",
+      "kind": "near_duplicate",
+      "latency_ms": 2.710000000661239,
+      "question": "Are reads from replicas consistent in HelixDB 3.x?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix3-replication",
+        "helixdb/helix2-replication",
+        "helixdb/helix3-install"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "test"
+    },
+    {
+      "answer": "Full-time employees at Northwind Robotics receive 20 days of paid time off per calendar year.",
+      "citations": [
+        "northwind/pto-policy-2023#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.5694,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "20 days"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q113",
+      "kind": "near_duplicate",
+      "latency_ms": 2.749499999481486,
+      "question": "How many PTO days did the 2023 policy give full-time employees?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/pto-policy-2023",
+        "northwind/pto-policy-2025"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Full-time employees at Northwind Robotics receive 25 days of paid time off per calendar year. Shutdown days do not count against paid time off. This update replaces the 2023 policy.",
+      "citations": [
+        "northwind/pto-policy-2025#0",
+        "northwind/holidays-2025#0",
+        "northwind/pto-policy-2025#2"
+      ],
+      "cited_sentences": 3,
+      "confidence": 0.6757,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "25 days"
+      ],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q114",
+      "kind": "near_duplicate",
+      "latency_ms": 5.993700000544777,
+      "question": "How many days of paid time off does the 2025 update grant?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "northwind/pto-policy-2025",
+        "northwind/holidays-2025"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "test"
+    },
+    {
+      "answer": "A day pass costs $7. A monthly pass costs $95.",
+      "citations": [
+        "avalon/transit-fares-2024#0",
+        "avalon/transit-fares-2024#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "$7"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q115",
+      "kind": "near_duplicate",
+      "latency_ms": 2.18230000064068,
+      "question": "What did a transit day pass cost in 2024?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "avalon/transit-fares-2024",
+        "avalon/transit-fares-2025",
+        "avalon/ferry-service",
+        "avalon/parking-permits"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "dev"
+    },
+    {
+      "answer": "Preliminary TIDE radar soundings estimate that Tethra's ice shell is 18 km thick on average.",
+      "citations": [
+        "aurora/ice-shell-2029#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "18 km"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q116",
+      "kind": "near_duplicate",
+      "latency_ms": 1.5823000012460398,
+      "question": "What was the preliminary 2029 estimate of Tethra's ice shell thickness?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "aurora/ice-shell-2029",
+        "aurora/ice-shell-2030",
+        "aurora/magnetometer-results",
+        "aurora/instruments"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Snapshots are kept for 7 days by default before they are deleted automatically.",
+      "citations": [
+        "helixdb/helix-faq-2023#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.7127,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 1.0,
+      "facts_found": [
+        "7 days"
+      ],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q117",
+      "kind": "near_duplicate",
+      "latency_ms": 1.5426999998453539,
+      "question": "According to the 2023 FAQ, how long are snapshots kept?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "helixdb/helix-faq-2023",
+        "helixdb/helix-backups",
+        "northwind/finance-faq-2022"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "Full-time employees at Northwind Robotics receive 25 days of paid time off per calendar year. Full-time employees at Northwind Robotics receive 20 days of paid time off per calendar year.",
+      "citations": [
+        "northwind/pto-policy-2025#0",
+        "northwind/pto-policy-2023#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "20 days",
+        "25 days"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q118",
+      "kind": "contradiction",
+      "latency_ms": 3.3592000017961254,
+      "question": "How many days of paid time off do full-time Northwind employees receive?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023",
+        "northwind/holidays-2025",
+        "northwind/sick-leave"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "Up to 8 unused days may be carried over into the next calendar year. Up to 5 unused days may be carried over into the next calendar year.",
+      "citations": [
+        "northwind/pto-policy-2025#0",
+        "northwind/pto-policy-2023#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 0.7101,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "5 unused days",
+        "8 unused days"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q119",
+      "kind": "contradiction",
+      "latency_ms": 2.4294000013469486,
+      "question": "How many unused PTO days can be carried over into the next year?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023",
+        "northwind/learning-budget",
+        "aurora/magnetometer-results"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "dev"
+    },
+    {
+      "answer": "Carried-over days expire on June 30 if they are not used. Carried-over days expire on March 31 if they are not used.",
+      "citations": [
+        "northwind/pto-policy-2025#1",
+        "northwind/pto-policy-2023#1"
+      ],
+      "cited_sentences": 2,
+      "confidence": 0.5892,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "March 31",
+        "June 30"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q120",
+      "kind": "contradiction",
+      "latency_ms": 4.623400000127731,
+      "question": "When do carried-over PTO days expire?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023",
+        "helixdb/helix-troubleshooting"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "Requests of one day or less only need same-week notice.",
+      "citations": [
+        "northwind/pto-policy-2025#1"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6778,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.6666666666666666,
+      "facts_found": [],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q121",
+      "kind": "contradiction",
+      "latency_ms": 2.6347000002715504,
+      "question": "How much advance notice is needed to request time off?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 1,
+      "retrieved_docs": [
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023",
+        "northwind/learning-budget",
+        "northwind/expenses"
+      ],
+      "rr": 1.0,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The daily meal allowance during business travel is $45 for domestic trips and $70 for international trips. The daily meal allowance during business travel is $35 for domestic trips.",
+      "citations": [
+        "northwind/expenses#0",
+        "northwind/finance-faq-2022#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "$45",
+        "$35"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q122",
+      "kind": "contradiction",
+      "latency_ms": 3.4568000010040123,
+      "question": "What is the domestic daily meal allowance during business travel?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "northwind/expenses",
+        "northwind/finance-faq-2022",
+        "northwind/travel-booking",
+        "northwind/pto-policy-2025"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "dev"
+    },
+    {
+      "answer": "Snapshots are kept for 7 days by default before they are deleted automatically. Snapshots are kept for 14 days by default.",
+      "citations": [
+        "helixdb/helix-faq-2023#0",
+        "helixdb/helix-backups#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "14 days",
+        "7 days"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q123",
+      "kind": "contradiction",
+      "latency_ms": 3.358400001161499,
+      "question": "How long are HelixDB snapshots kept by default?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix-faq-2023",
+        "helixdb/helix-backups",
+        "helixdb/helix3-install",
+        "helixdb/helix2-install"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "A single bus or tram ride in Port Avalon costs $2.75 and includes free transfers for 90 minutes. A single bus or tram ride in Port Avalon costs $2.50 and includes free transfers for 90 minutes.",
+      "citations": [
+        "avalon/transit-fares-2025#0",
+        "avalon/transit-fares-2024#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "$2.50",
+        "$2.75"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q124",
+      "kind": "contradiction",
+      "latency_ms": 5.863000000317697,
+      "question": "How much does a single bus ride cost in Port Avalon?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024",
+        "avalon/bike-share",
+        "helixdb/helix-upgrade-guide"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "dev"
+    },
+    {
+      "answer": "The ferry accepts transit passes. A day pass costs $8. A day pass costs $7. A monthly pass costs $95. A monthly pass costs $95.",
+      "citations": [
+        "avalon/ferry-service#0",
+        "avalon/transit-fares-2025#0",
+        "avalon/transit-fares-2024#0",
+        "avalon/transit-fares-2025#0",
+        "avalon/transit-fares-2024#0"
+      ],
+      "cited_sentences": 5,
+      "confidence": 0.6309,
+      "contradictions": 3,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "$7",
+        "$8"
+      ],
+      "faithful_sentences": 5,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q125",
+      "kind": "contradiction",
+      "latency_ms": 4.057799998918199,
+      "question": "What is the price of a transit day pass?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 4,
+      "retrieved_docs": [
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024",
+        "helixdb/helix-licensing",
+        "avalon/ferry-service"
+      ],
+      "rr": 1.0,
+      "sentences": 5,
+      "split": "test"
+    },
+    {
+      "answer": "After reprocessing the TIDE radar data, the team estimates that Tethra's ice shell is 24 km thick on average. Preliminary TIDE radar soundings estimate that Tethra's ice shell is 18 km thick on average.",
+      "citations": [
+        "aurora/ice-shell-2030#0",
+        "aurora/ice-shell-2029#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "18 km",
+        "24 km"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q126",
+      "kind": "contradiction",
+      "latency_ms": 2.6327000014134683,
+      "question": "How thick is Tethra's ice shell?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "aurora/ice-shell-2030",
+        "aurora/ice-shell-2029",
+        "aurora/magnetometer-results",
+        "aurora/instruments"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "dev"
+    },
+    {
+      "answer": "After installation the server listens on port 7410 by default. After installation the server listens on port 7400 by default. HelixDB 3.x uses Raft consensus replication.",
+      "citations": [
+        "helixdb/helix3-install#0",
+        "helixdb/helix2-install#0",
+        "helixdb/helix3-replication#0"
+      ],
+      "cited_sentences": 3,
+      "confidence": 0.7257,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "7400",
+        "7410"
+      ],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q127",
+      "kind": "contradiction",
+      "latency_ms": 3.8492999992740806,
+      "question": "Which port does HelixDB use by default?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix3-install",
+        "helixdb/helix2-install",
+        "helixdb/helix-security",
+        "helixdb/helix-upgrade-guide",
+        "helixdb/helix3-replication"
+      ],
+      "rr": 1.0,
+      "sentences": 3,
+      "split": "dev"
+    },
+    {
+      "answer": "HelixDB 3.x requires at least 8 GB of RAM and a 64-bit Linux kernel. HelixDB 2.x requires at least 4 GB of RAM and a 64-bit Linux kernel.",
+      "citations": [
+        "helixdb/helix3-install#0",
+        "helixdb/helix2-install#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 0.6813,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "4 GB",
+        "8 GB"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q128",
+      "kind": "contradiction",
+      "latency_ms": 4.271699999662815,
+      "question": "How much RAM does HelixDB need?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix3-install",
+        "helixdb/helix2-install",
+        "helixdb/helix-release-notes-3-1",
+        "helixdb/helix3-replication"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "dev"
+    },
+    {
+      "answer": "A cluster supports at most 7 voting replicas. A cluster supports at most 5 replicas per primary.",
+      "citations": [
+        "helixdb/helix3-replication#0",
+        "helixdb/helix2-replication#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 1.0,
+      "contradictions": 1,
+      "correct": true,
+      "evidence_recall": 1.0,
+      "evidence_rr": 0.75,
+      "facts_found": [
+        "5 replicas",
+        "7 voting replicas"
+      ],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q129",
+      "kind": "contradiction",
+      "latency_ms": 3.136899998935405,
+      "question": "How many replicas can a HelixDB cluster have?",
+      "recall": 1.0,
+      "recall1": 1.0,
+      "refused": false,
+      "relevant_citations": 2,
+      "retrieved_docs": [
+        "helixdb/helix3-replication",
+        "helixdb/helix2-replication",
+        "helixdb/helix-upgrade-guide",
+        "helixdb/helix-release-notes-3-1"
+      ],
+      "rr": 1.0,
+      "sentences": 2,
+      "split": "dev"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.4062,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q130",
+      "kind": "refuse",
+      "latency_ms": 1.566699998875265,
+      "question": "What is Northwind's parental leave policy?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023",
+        "northwind/sick-leave"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "dev"
+    },
+    {
+      "answer": "Full-time employees at Northwind Robotics receive 25 days of paid time off per calendar year. Full-time employees at Northwind Robotics receive 20 days of paid time off per calendar year. Northwind Robotics observes 11 paid company holidays in 2025.",
+      "citations": [
+        "northwind/pto-policy-2025#0",
+        "northwind/pto-policy-2023#0",
+        "northwind/holidays-2025#0"
+      ],
+      "cited_sentences": 3,
+      "confidence": 0.6211,
+      "contradictions": 1,
+      "correct": false,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 3,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q131",
+      "kind": "refuse",
+      "latency_ms": 2.883700000893441,
+      "question": "How large is the annual bonus at Northwind Robotics?",
+      "recall": null,
+      "recall1": null,
+      "refused": false,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023",
+        "northwind/holidays-2025",
+        "northwind/code-of-conduct",
+        "northwind/learning-budget"
+      ],
+      "rr": null,
+      "sentences": 3,
+      "split": "dev"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.4285,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q132",
+      "kind": "refuse",
+      "latency_ms": 1.006799999231589,
+      "question": "What is the dress code in Northwind offices?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/code-of-conduct",
+        "northwind/holidays-2025",
+        "northwind/remote-work"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.1645,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q133",
+      "kind": "refuse",
+      "latency_ms": 0.8662000000185799,
+      "question": "Does Northwind match pension contributions?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/holidays-2025",
+        "northwind/code-of-conduct",
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.3806,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q134",
+      "kind": "refuse",
+      "latency_ms": 1.4375999999174383,
+      "question": "Which gym discount do Northwind employees get?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/pto-policy-2025",
+        "northwind/pto-policy-2023",
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.3342,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q135",
+      "kind": "refuse",
+      "latency_ms": 1.9498000001476612,
+      "question": "Which airline does Northwind use for business travel?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/travel-booking",
+        "northwind/finance-faq-2022",
+        "northwind/expenses",
+        "northwind/code-of-conduct"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "dev"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.4932,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q136",
+      "kind": "refuse",
+      "latency_ms": 2.6496999998926185,
+      "question": "What is the price of a Northwind robot arm?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/lab-access",
+        "helixdb/helix-licensing",
+        "northwind/holidays-2025",
+        "northwind/code-of-conduct"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "dev"
+    },
+    {
+      "answer": "HelixDB 2.x requires at least 4 GB of RAM and a 64-bit Linux kernel.",
+      "citations": [
+        "helixdb/helix2-install#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q137",
+      "kind": "refuse",
+      "latency_ms": 1.8110999990312848,
+      "question": "What is the default port of HelixDB 4.x?",
+      "recall": null,
+      "recall1": null,
+      "refused": false,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "helixdb/helix2-install",
+        "helixdb/helix3-install",
+        "helixdb/helix-upgrade-guide"
+      ],
+      "rr": null,
+      "sentences": 1,
+      "split": "dev"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.1721,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q138",
+      "kind": "refuse",
+      "latency_ms": 1.92599999900267,
+      "question": "How do I configure sharding in HelixDB?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "helixdb/helix-release-notes-3-1",
+        "helixdb/helix3-replication",
+        "helixdb/helix-faq-2023",
+        "helixdb/helix3-install"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.363,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q139",
+      "kind": "refuse",
+      "latency_ms": 1.3345000006665941,
+      "question": "Does HelixDB support GraphQL queries?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "helixdb/helix3-replication",
+        "helixdb/helix-faq-2023",
+        "helixdb/helix-query-language",
+        "helixdb/helix2-replication"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "dev"
+    },
+    {
+      "answer": "A managed service called Helix Cloud is available in two regions. An AvalonCycle membership costs $15 per month and includes unlimited rides of up to 30 minutes.",
+      "citations": [
+        "helixdb/helix-faq-2023#0",
+        "avalon/bike-share#0"
+      ],
+      "cited_sentences": 2,
+      "confidence": 0.5631,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 2,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q140",
+      "kind": "refuse",
+      "latency_ms": 2.7174999995622784,
+      "question": "How much does Helix Cloud cost per month?",
+      "recall": null,
+      "recall1": null,
+      "refused": false,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "helixdb/helix-faq-2023",
+        "avalon/parking-permits",
+        "avalon/bike-share",
+        "aurora/budget",
+        "avalon/transit-fares-2025"
+      ],
+      "rr": null,
+      "sentences": 2,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.4511,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q141",
+      "kind": "refuse",
+      "latency_ms": 1.3509000000340166,
+      "question": "How do I reset a forgotten HelixDB admin password?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "helixdb/helix3-install",
+        "helixdb/helix2-install",
+        "helixdb/helix-security",
+        "northwind/passwords-and-mfa"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.3987,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q142",
+      "kind": "refuse",
+      "latency_ms": 1.2788000003638444,
+      "question": "How much is a parking ticket in Port Avalon?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024",
+        "avalon/parking-permits",
+        "avalon/snow-emergency"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.2393,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q143",
+      "kind": "refuse",
+      "latency_ms": 1.503499999671476,
+      "question": "What are the opening hours of the Port Avalon swimming pool?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024",
+        "helixdb/helix-upgrade-guide",
+        "northwind/remote-work"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "dev"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.5206,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q144",
+      "kind": "refuse",
+      "latency_ms": 2.2296999995887745,
+      "question": "Who is the mayor of Port Avalon?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024",
+        "helixdb/helix-upgrade-guide",
+        "avalon/emergency-alerts"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The ferry to Gull Island departs every 40 minutes from Pier 3.",
+      "citations": [
+        "avalon/ferry-service#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6889,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q145",
+      "kind": "refuse",
+      "latency_ms": 3.953799998271279,
+      "question": "What does it cost to take a car on the Gull Island ferry?",
+      "recall": null,
+      "recall1": null,
+      "refused": false,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "avalon/ferry-service",
+        "northwind/sick-leave",
+        "aurora/budget",
+        "helixdb/helix-backups",
+        "avalon/parking-permits"
+      ],
+      "rr": null,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.5206,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q146",
+      "kind": "refuse",
+      "latency_ms": 1.191100000141887,
+      "question": "What is the population of Port Avalon?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024",
+        "helixdb/helix-upgrade-guide",
+        "avalon/emergency-alerts"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.5077,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q147",
+      "kind": "refuse",
+      "latency_ms": 1.2537000002339482,
+      "question": "How much does it cost to rent a kayak on Gull Island?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "avalon/ferry-service",
+        "aurora/budget",
+        "avalon/parking-permits",
+        "avalon/transit-fares-2025",
+        "avalon/transit-fares-2024"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.5396,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q148",
+      "kind": "refuse",
+      "latency_ms": 0.9171000001515495,
+      "question": "What is the surface temperature of Tethra?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "aurora/plumes",
+        "aurora/ice-shell-2029",
+        "aurora/ice-shell-2030"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "Aurora-7 carries five science instruments: the TIDE ice-penetrating radar, the SPECTRA-IR infrared spectrometer, the MAGNA magnetometer, a wide-angle camera, and a dust analyzer.",
+      "citations": [
+        "aurora/instruments#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 0.6729,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q149",
+      "kind": "refuse",
+      "latency_ms": 2.000999998927,
+      "question": "Which company built the Aurora-7 wide-angle camera?",
+      "recall": null,
+      "recall1": null,
+      "refused": false,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "aurora/instruments",
+        "aurora/data-archive",
+        "aurora/safe-mode-events",
+        "aurora/mission-overview",
+        "aurora/extended-mission"
+      ],
+      "rr": null,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.5301,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q150",
+      "kind": "refuse",
+      "latency_ms": 1.9498000001476612,
+      "question": "When will Aurora-7 land on Tethra?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "aurora/extended-mission",
+        "aurora/plumes",
+        "aurora/mission-overview",
+        "aurora/safe-mode-events",
+        "aurora/team"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "Aurora-7 is a robotic probe sent to study Tethra, an icy moon of the gas giant Velun, and to decide whether Tethra could host life.",
+      "citations": [
+        "aurora/mission-overview#0"
+      ],
+      "cited_sentences": 1,
+      "confidence": 1.0,
+      "contradictions": 0,
+      "correct": false,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 1,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q151",
+      "kind": "refuse",
+      "latency_ms": 1.6993000008369563,
+      "question": "How many moons does Velun have?",
+      "recall": null,
+      "recall1": null,
+      "refused": false,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "aurora/mission-overview",
+        "aurora/power-system",
+        "aurora/magnetometer-results",
+        "aurora/extended-mission"
+      ],
+      "rr": null,
+      "sentences": 1,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.0,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q152",
+      "kind": "refuse",
+      "latency_ms": 0.06329999996523838,
+      "question": "What is the capital of France?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    },
+    {
+      "answer": "The documents do not contain enough information to answer this question.",
+      "citations": [],
+      "cited_sentences": 0,
+      "confidence": 0.2904,
+      "contradictions": 0,
+      "correct": true,
+      "evidence_recall": null,
+      "evidence_rr": null,
+      "facts_found": [],
+      "faithful_sentences": 0,
+      "flagged": 0,
+      "forbidden_found": [],
+      "id": "q153",
+      "kind": "refuse",
+      "latency_ms": 1.097600001230603,
+      "question": "Who won the Northwind company football tournament?",
+      "recall": null,
+      "recall1": null,
+      "refused": true,
+      "relevant_citations": 0,
+      "retrieved_docs": [
+        "northwind/holidays-2025",
+        "northwind/equipment-refresh",
+        "northwind/pto-policy-2025",
+        "northwind/code-of-conduct"
+      ],
+      "rr": null,
+      "sentences": 0,
+      "split": "test"
+    }
+  ],
+  "results_sha256": "9f580ea3db4136bdfa3b09678d7ebbf6472fa5509cb9a12d594737596b1edfea",
+  "settings": {
+    "bm25_b": 0.75,
+    "bm25_k1": 1.5,
+    "candidates": 20,
+    "chunk_overlap": 10,
+    "chunk_size": 40,
+    "extra_docs": [],
+    "max_sentences": 3,
+    "mode": "hybrid",
+    "refuse_threshold": 0.55,
+    "rerank": true,
+    "rerank_weights": {
+      "coverage": 0.4,
+      "fusion": 0.2,
+      "phrase": 0.15,
+      "recency": 0.05,
+      "title": 0.2
+    },
+    "rrf_k": 60,
+    "sentence_threshold": 0.3,
+    "support_threshold": 0.8,
+    "top_k": 5
+  }
+}

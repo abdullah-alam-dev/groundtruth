@@ -20,21 +20,27 @@ class GroundTruth:
         self.index = Index(self.chunks, self.settings)
         self.build_ms = (time.perf_counter() - t0) * 1000
 
-    def retrieve(self, question: str) -> Retrieval:
-        return self.index.search(question, self.settings)
+    def retrieve(self, question: str, settings: Settings | None = None) -> Retrieval:
+        return self.index.search(question, settings or self.settings)
 
-    def ask(self, question: str, generator=None) -> tuple[Answer, Retrieval, dict]:
+    def ask(self, question: str, generator=None, settings: Settings | None = None) -> tuple[Answer, Retrieval, dict]:
+        """Answer a question. ``settings`` may override query-time options (mode, rerank,
+        thresholds); chunking options are fixed when the engine is built."""
+        s = settings or self.settings
+        if (s.chunk_size, s.chunk_overlap) != (self.settings.chunk_size, self.settings.chunk_overlap):
+            raise ValueError("chunking settings can only be changed by building a new engine")
         t0 = time.perf_counter()
-        retrieval = self.retrieve(question)
+        retrieval = self.retrieve(question, s)
         t1 = time.perf_counter()
-        answer = compose(question, retrieval, self.index, self.settings, generator)
+        answer = compose(question, retrieval, self.index, s, generator)
         t2 = time.perf_counter()
         timings = {"retrieve_ms": (t1 - t0) * 1000, "answer_ms": (t2 - t1) * 1000, "total_ms": (t2 - t0) * 1000}
         return answer, retrieval, timings
 
-    def trace(self, question: str, generator=None) -> dict:
+    def trace(self, question: str, generator=None, settings: Settings | None = None) -> dict:
         """JSON-ready record of every stage, for the dashboard."""
-        answer, r, timings = self.ask(question, generator)
+        s = settings or self.settings
+        answer, r, timings = self.ask(question, generator, s)
 
         def hit(h):
             return {"chunk_id": h.chunk.chunk_id, "score": round(h.score, 6), "rank": h.rank}
@@ -44,7 +50,7 @@ class GroundTruth:
         shown |= {c["chunk_id"] for x in answer.contradictions for c in x["claims"]}
         return {
             "question": question,
-            "settings": {k: v for k, v in self.settings.describe().items() if k != "extra_docs"},
+            "settings": {k: v for k, v in s.describe().items() if k != "extra_docs"},
             "query_terms": r.query_terms,
             "stages": {
                 "bm25": [hit(h) for h in r.bm25[:10]],
