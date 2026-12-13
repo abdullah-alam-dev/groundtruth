@@ -174,7 +174,7 @@ What the ablation shows, and what it doesn't:
 ```bash
 python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-uvicorn app:app                                      # open http://localhost:8000
+uvicorn app:app                                      # open http://localhost:8000 (add --port 8080 if 8000 is taken)
 ```
 
 The dashboard has four pages:

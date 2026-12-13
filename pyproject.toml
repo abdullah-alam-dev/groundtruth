@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "groundtruth-rag"
 version = "1.0.0"
 description = "RAG that proves every sentence: hybrid retrieval, reranking, enforced citations, refusal, golden-set CI gate."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = ["fastapi", "uvicorn"]
 
