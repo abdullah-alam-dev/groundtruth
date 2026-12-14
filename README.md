@@ -1,5 +1,9 @@
 <div align="center">
 
+# 🔎 GroundTruth
+
+### RAG that proves every sentence.
+
 <a href="https://abdullah-alam-dev.github.io/groundtruth/"><img src="docs/hero.svg" width="100%" alt="GroundTruth — RAG that proves every sentence. Q: What is the default port of HelixDB 3.x? A: After installation the server listens on port 7410 by default. [helixdb/helix3-install#0] — terms, numbers and negations verified against the cited span."></a>
 
 <br/>
@@ -20,6 +24,12 @@
 <br/><br/>
 
 <img src="docs/stats.svg" width="100%" alt="175 golden questions · faithfulness 1.000 · citation coverage 1.000 · doc recall@5 0.980 · 90 tests passing">
+
+| 🎯 Golden questions | 🧾 Faithfulness | 📌 Citation coverage | 🔍 Doc recall@5 | ✅ Tests |
+|:---:|:---:|:---:|:---:|:---:|
+| **175** | **1.000** | **1.000** | **0.980** | **90 passing** |
+
+<sub>Answer correctness **0.789** · paraphrased questions **0.314** (disclosed TF-IDF limit) · reranker lifts recall@1 **0.927 → 0.954** · CI gate blocks regressions · no API key, ever.</sub>
 
 <br/>
 
