@@ -85,6 +85,10 @@ When retrieval can't cover the question, the answer is *"not in the documents"*.
 </table>
 
 <p align="center">
+<img src="docs/readme/citation-beams.svg" width="100%" alt="Animated diagram: RAG that proves every sentence — each answer sentence connects by a glowing citation beam to its exact source chunk while a proof scan checks terms, numbers and negations and checkmarks appear">
+</p>
+
+<p align="center">
 <img src="docs/demo.gif" width="100%" alt="Recording of the live demo: a question answered with ranked chunks and cited sentences, a citation click highlighting the exact supporting span, an unanswerable question refused, and two conflicting sources shown side by side with their dates"><br/>
 <sub><i>Recorded from the live site, not a mockup: an answer, a citation highlight, a refusal, and a contradiction surfaced.</i></sub>
 </p>
@@ -103,6 +107,10 @@ Open the **[live demo](https://abdullah-alam-dev.github.io/groundtruth/)**, or r
 | **4** | Ask *What is Northwind's parental leave policy?* | **Not in the documents**, with the reason: confidence 0.41 is below the 0.55 threshold. Then try *How thick is Tethra's ice shell?* Two reports disagree (18 km in 2029, 24 km in 2030), and **both are shown, dated**. |
 
 <p align="center"><img src="docs/dashboard.png" width="92%" alt="GroundTruth dashboard: retrieval pipeline with per-feature reranker scores on the left; a grounded answer with a 'sources disagree' box and the highlighted evidence span on the right"></p>
+
+<p align="center">
+<img src="docs/readme/refusal-contradiction.svg" width="100%" alt="Animated diagram: an unsupported claim with a wrong number is flagged and dropped, two conflicting claims about Tethra's ice shell (24 km in 2030, 18 km in 2029) are shown side by side with their dates, and an unanswerable question is refused as not in the documents">
+</p>
 
 <img src="docs/divider.svg" width="100%" alt="">
 
@@ -155,6 +163,10 @@ flowchart LR
 <img src="docs/divider.svg" width="100%" alt="">
 
 ## 📊 The proof
+
+<p align="center">
+<img src="docs/readme/proof-strip.svg" width="100%" alt="Animated proof strip: 175 golden questions, faithfulness 1.000, citation coverage 1.000, doc recall@5 0.980, 90 tests passing">
+</p>
 
 Every number below was produced by `python -m groundtruth eval --save` and `python -m groundtruth ablate --save` on the built-in 61-document corpus. `sync-readme` copies the tables in verbatim, and **a test fails if this README and the recorded results ever disagree**. Runs are bit-for-bit reproducible: the `results sha256` hashes every per-question outcome except latency. The browser demo's **Run golden eval** button reproduces the same hash.
 
