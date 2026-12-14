@@ -1,56 +1,60 @@
 """GroundTruth dashboard: FastAPI backend serving one static page.
 
+All API behaviour lives in the framework-free ``groundtruth.router.Router``, which the
+browser build (web.py, running in Pyodide) uses too. This module only adds HTTP
+validation, a write lock, and static file serving.
+
 Run:  uvicorn app:app   ->  http://localhost:8000
 """
 
 from __future__ import annotations
 
-import json
-import re
 import threading
-from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from groundtruth import __version__
-from groundtruth.config import ROOT, default_settings
-from groundtruth.evals import RESULTS_DIR
+from groundtruth.config import ROOT
 from groundtruth.llm import OpenAICompatibleGenerator
-from groundtruth.pipeline import GroundTruth
+from groundtruth.router import MAX_QUESTION_CHARS, MAX_TITLE_CHARS, MAX_USER_DOC_CHARS, Router
 
 STATIC = ROOT / "static"
 USER_DOCS = ROOT / "user_docs"
-MAX_USER_DOC_CHARS = 20_000
+RUNS_PATH = ROOT / ".gt_runtime" / "eval_runs.json"
 
 app = FastAPI(title="GroundTruth", version=__version__, docs_url="/api/docs-ui", redoc_url=None)
 _lock = threading.Lock()
+_router = Router(USER_DOCS, RUNS_PATH, llm_factory=OpenAICompatibleGenerator.from_env)
 
 
-def _build_engine() -> GroundTruth:
-    settings = default_settings()
-    if USER_DOCS.exists() and any(USER_DOCS.iterdir()):
-        settings = settings.replace(extra_docs=tuple(settings.extra_docs) + (str(USER_DOCS),))
-    return GroundTruth(settings)
+def router() -> Router:
+    # USER_DOCS is read at call time so it can be redirected (tests point it at a temp dir).
+    _router.user_docs = USER_DOCS
+    return _router
 
 
-_engine = _build_engine()
-
-
-def engine() -> GroundTruth:
-    return _engine
+def _call(method: str, path: str, body: dict | None = None, write: bool = False):
+    if write:
+        with _lock:
+            status, payload = router().handle(method, path, body)
+    else:
+        status, payload = router().handle(method, path, body)
+    if status >= 400:
+        raise HTTPException(status, payload["detail"])
+    return payload
 
 
 class AskRequest(BaseModel):
-    question: str = Field(min_length=1, max_length=500)
+    question: str = Field(min_length=1, max_length=MAX_QUESTION_CHARS)
     mode: str = Field(default="hybrid", pattern="^(bm25|vector|hybrid)$")
     rerank: bool = True
     use_llm: bool = False
 
 
 class DocRequest(BaseModel):
-    title: str = Field(min_length=1, max_length=120)
+    title: str = Field(min_length=1, max_length=MAX_TITLE_CHARS)
     text: str = Field(min_length=1, max_length=MAX_USER_DOC_CHARS)
 
 
@@ -61,102 +65,57 @@ def index():
 
 @app.get("/api/health")
 def health():
-    gt = engine()
-    return {"status": "ok", "version": __version__, "chunks": len(gt.chunks), "fingerprint": gt.fingerprint}
+    return _call("GET", "/api/health")
 
 
 @app.get("/api/config")
 def config():
-    gt = engine()
-    return {"settings": {k: v for k, v in gt.settings.describe().items() if k != "extra_docs"},
-            "llm_available": OpenAICompatibleGenerator.from_env() is not None,
-            "documents": len({c.doc_id for c in gt.chunks}), "chunks": len(gt.chunks)}
+    return _call("GET", "/api/config")
 
 
 @app.post("/api/ask")
 def ask(req: AskRequest):
-    question = req.question.strip()
-    if not question:
-        raise HTTPException(422, "question must not be blank")
-    generator = None
-    if req.use_llm:
-        generator = OpenAICompatibleGenerator.from_env()
-        if generator is None:
-            raise HTTPException(400, "no LLM is configured on the server")
-    gt = engine()
-    settings = gt.settings.replace(mode=req.mode, rerank=req.rerank)
-    try:
-        return gt.trace(question, generator, settings)
-    except OSError as exc:  # network failure talking to the optional LLM
-        raise HTTPException(502, f"LLM request failed: {exc}") from exc
-
-
-def _result(name: str):
-    path = RESULTS_DIR / name
-    if not path.exists():
-        raise HTTPException(404, f"{name} not found; run the eval/ablation command with --save")
-    return JSONResponse(json.loads(path.read_text(encoding="utf-8")))
+    return _call("POST", "/api/ask", req.model_dump())
 
 
 @app.get("/api/scorecard")
 def scorecard():
-    return _result("scorecard.json")
+    return _call("GET", "/api/scorecard")
 
 
 @app.get("/api/ablation")
 def ablation():
-    return _result("ablation.json")
+    return _call("GET", "/api/ablation")
 
 
 @app.get("/api/corpus")
 def corpus():
-    gt = engine()
-    docs: dict[str, dict] = {}
-    for c in gt.chunks:
-        d = docs.setdefault(c.doc_id, {"doc_id": c.doc_id, "title": c.title, "date": c.date,
-                                       "chunks": 0, "user": c.doc_id.startswith("user/")})
-        d["chunks"] += 1
-    return {"documents": list(docs.values())}
-
-
-def _slug(title: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60]
-    return slug or "document"
+    return _call("GET", "/api/corpus")
 
 
 @app.post("/api/documents", status_code=201)
 def add_document(req: DocRequest):
     """Add a user document (stored in user_docs/) and rebuild the index."""
-    global _engine
-    title = " ".join(req.title.split())
-    body = req.text.replace("\r\n", "\n").strip()
-    if not body:
-        raise HTTPException(422, "text must not be blank")
-    with _lock:
-        USER_DOCS.mkdir(exist_ok=True)
-        path = USER_DOCS / f"{_slug(title)}.md"
-        if path.exists():
-            raise HTTPException(409, f"a document named {path.stem!r} already exists")
-        safe_title = title.replace("\n", " ").replace("---", "-")
-        path.write_text(f"---\ntitle: {safe_title}\n---\n{body}\n", encoding="utf-8")
-        try:
-            _engine = _build_engine()
-        except Exception as exc:
-            path.unlink(missing_ok=True)
-            _engine = _build_engine()
-            raise HTTPException(422, f"document could not be indexed: {exc}") from exc
-    return {"doc_id": f"user/{path.stem}", "chunks": sum(c.doc_id == f"user/{path.stem}" for c in _engine.chunks)}
+    return _call("POST", "/api/documents", req.model_dump(), write=True)
 
 
 @app.delete("/api/documents/{name}")
 def delete_document(name: str):
-    global _engine
-    if not re.fullmatch(r"[a-z0-9-]{1,60}", name):
-        raise HTTPException(422, "invalid document name")
-    path = USER_DOCS / f"{name}.md"
-    with _lock:
-        if not path.exists():
-            raise HTTPException(404, "no such user document")
-        path.unlink()
-        _engine = _build_engine()
-    return {"deleted": f"user/{name}"}
+    return _call("DELETE", f"/api/documents/{name}", write=True)
+
+
+@app.post("/api/eval")
+def run_eval():
+    """Run the golden set now and compare the result hash with the recorded scorecard."""
+    return _call("POST", "/api/eval", write=True)
+
+
+@app.get("/api/eval/runs")
+def eval_runs():
+    return _call("GET", "/api/eval/runs")
+
+
+@app.post("/api/reset")
+def reset():
+    """Delete user documents and eval-run history."""
+    return _call("POST", "/api/reset", write=True)

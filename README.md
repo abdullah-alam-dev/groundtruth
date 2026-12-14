@@ -1,5 +1,7 @@
 # GroundTruth
 
+**Live demo: [abdullah-alam-dev.github.io/groundtruth](https://abdullah-alam-dev.github.io/groundtruth/)**. The real Python engine runs in your browser via Pyodide, with no server and no API key.
+
 **RAG that proves every sentence.** Hybrid retrieval, a transparent reranker, citation enforcement on every claim, refusal when the documents don't support an answer, and a golden evaluation set that gates quality in CI. No API key, no model downloads, fully deterministic.
 
 ![GroundTruth dashboard: a question whose sources disagree, with per-stage retrieval scores, cited answer sentences and the highlighted supporting text](docs/dashboard.png)
@@ -169,6 +171,20 @@ What the ablation shows, and what it doesn't:
   No question was ever removed or edited to improve a score.
 - **No LLM judge.** Correctness is substring matching of gold facts. Faithfulness requires every content term and number of a sentence to appear in its cited span. Citation precision is the share of citations that point at a relevant document.
 
+## Live demo (runs in your browser)
+
+The [live demo](https://abdullah-alam-dev.github.io/groundtruth/) is a static GitHub Pages site. Pyodide runs the unmodified `groundtruth` package in the browser, and the dashboard calls `web.handle(method, path, body)` instead of `fetch`. The server ([app.py](app.py)) and the browser ([web.py](web.py)) both delegate to one framework-free router ([groundtruth/router.py](groundtruth/router.py)), so they serve the same API from the same code.
+
+- **Same results.** The *Run golden eval* button on the Scorecard page re-runs all 175 questions in the browser. It reproduces the recorded results hash `e856097450dbca4d…` exactly (138/175 correct).
+- **Persistence.** Documents you add and your eval-run history are stored in IndexedDB (Emscripten IDBFS, synced after every write), so they survive a reload. **Reset demo data** on the Corpus page clears both.
+- **First load.** The loading screen shows each real step: downloading Pyodide (about 10 MB, cached afterwards), loading the 95 KB GroundTruth bundle, opening storage, and building the index. If the CDN can't be reached, it shows a retry message instead of hanging.
+- **Browser limits.**
+  - Browsers can't open raw sockets, so the optional LLM generator is unavailable and every answer uses the extractive generator. The page says so.
+  - The browser build uses no threads.
+  - The chunk index is prebuilt at deploy time and shipped in the bundle.
+
+Every push to `master` runs the tests on Python 3.11 and 3.14 and checks that the golden scorecard reproduces the recorded hash. It then checks that `gate` exits 0 on the baseline and exits 1 on a planted regression (`--mode vector --no-rerank`). Only then does it build the site with [scripts/build_site.py](scripts/build_site.py) and publish it to the `gh-pages` branch. [scripts/e2e_check.py](scripts/e2e_check.py) drives the live site in Chrome via Playwright: it asks questions, replays a shared trace link, runs an eval, reloads, checks the 375 px layout, and fails on any console, page or network error.
+
 ## Quickstart
 
 ```bash
@@ -196,11 +212,13 @@ python -m groundtruth gate --mode vector --no-rerank           # see the gate fa
 python -m groundtruth ablate --save                            # write evals/results/ablation.{json,md}
 python -m groundtruth sync-readme                              # copy saved tables into this README
 python -m groundtruth index                                    # build/load the index and print stats
+python scripts/build_site.py --out _site                       # static Pyodide site (serve _site/ with any web server)
+python scripts/e2e_check.py https://abdullah-alam-dev.github.io/groundtruth/   # needs playwright + Chrome
 ```
 
 `pip install -e .` also installs a `groundtruth` console command with the same subcommands.
 
-**The CI gate.** [.github/workflows/ci.yml](.github/workflows/ci.yml) installs `requirements.txt`, then runs the tests, the scorecard and `gate` on every push. The gate compares 13 metrics with [evals/baseline.json](evals/baseline.json) and fails on any drop. To accept an intentional change, run `python -m groundtruth gate --update-baseline` and commit the new baseline with the change that caused it.
+**The CI gate.** [.github/workflows/ci.yml](.github/workflows/ci.yml) installs `requirements.txt`, then runs the 90 tests, the scorecard and `gate` on every push, on Python 3.11 and 3.14. `gate` exits 0 on the baseline and 1 on any regression; the planted `--mode vector --no-rerank` run fails on recall@1, MRR and evidence MRR. The gate compares 13 metrics with [evals/baseline.json](evals/baseline.json) and fails on any drop. To accept an intentional change, run `python -m groundtruth gate --update-baseline` and commit the new baseline with the change that caused it.
 
 ## Add your own documents
 
@@ -254,12 +272,14 @@ Then tick **Draft with LLM** in the dashboard or pass `--llm` to `ask`. The mode
 ## Project layout
 
 ```
-groundtruth/   text.py · config.py · ingest.py · retrieve.py · answer.py · llm.py · pipeline.py · evals.py · ablate.py · cli.py
+groundtruth/   text.py · config.py · ingest.py · retrieve.py · answer.py · llm.py · pipeline.py · evals.py · ablate.py · cli.py · router.py
 corpus/        61 built-in documents (northwind HR, helixdb docs, avalon city services, aurora mission)
 evals/         golden.jsonl · baseline.json · results/ (scorecard + ablation, json + md)
 static/        index.html, the entire dashboard (vanilla HTML/CSS/JS)
-app.py         FastAPI app
-tests/         pytest suite
+app.py         FastAPI app (validation + static files; logic in groundtruth/router.py)
+web.py         browser entry point for Pyodide (same router)
+scripts/       build_site.py (GitHub Pages build) · e2e_check.py (Playwright check of the live site)
+tests/         pytest suite (90 tests)
 ```
 
 ## License

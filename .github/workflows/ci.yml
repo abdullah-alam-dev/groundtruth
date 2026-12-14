@@ -7,17 +7,57 @@ on:
 jobs:
   test-and-gate:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
           cache: pip
       - name: Install pinned dependencies
         run: pip install -r requirements.txt
       - name: Unit, integration and API tests
         run: python -m pytest -q
-      - name: Golden-set scorecard
-        run: python -m groundtruth eval
-      - name: Quality gate (fails the build on any metric regression)
+      - name: Golden-set scorecard (must reproduce the recorded results exactly)
+        run: |
+          python -m groundtruth eval | tee scorecard.txt
+          grep -q "$(python -c "import json; print(json.load(open('evals/results/scorecard.json'))['results_sha256'])")" scorecard.txt
+      - name: Quality gate passes on the baseline
         run: python -m groundtruth gate
+      - name: Quality gate fails on a planted regression
+        run: |
+          set +e
+          python -m groundtruth gate --mode vector --no-rerank
+          code=$?
+          set -e
+          echo "planted-regression gate exit code: $code"
+          test "$code" -eq 1
+
+  deploy-pages:
+    needs: test-and-gate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build the static site (dashboard + Pyodide bundle)
+        run: python scripts/build_site.py --out _site
+      - name: Publish to the gh-pages branch
+        run: |
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7} to GitHub Pages"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

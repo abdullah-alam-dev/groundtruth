@@ -5,3 +5,5 @@ __pycache__/
 .gt_index/
 user_docs/
 *.tmp
+.gt_runtime/
+_site/

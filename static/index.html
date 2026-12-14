@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GroundTruth — RAG that proves every sentence</title>
+<link rel="icon" href="data:,">
+<!-- STATIC-CONFIG -->
 <style>
   :root {
     --bg: #07090d; --panel: #0e1218; --panel-2: #131923; --line: #1f2733; --line-2: #2a3444;
@@ -50,7 +52,7 @@
   .btn:disabled { opacity: .5; cursor: wait; }
   .btn.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--line-2); padding: 8px 14px; font-weight: 600; }
   .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 12px 0 6px; color: var(--muted); font-size: 13px; }
-  .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 9px; overflow: hidden; }
+  .seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--line-2); border-radius: 9px; overflow: hidden; }
   .seg button { background: none; border: 0; padding: 5px 12px; color: var(--muted); cursor: pointer; }
   .seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); }
   label.toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
@@ -60,7 +62,30 @@
   .chip b { font-weight: 600; color: var(--faint); margin-right: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
 
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
-  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } header { flex-wrap: wrap; } }
+  @media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } header { flex-wrap: wrap; } }
+  .grid > .panel { min-width: 0; }
+
+  /* Browser (Pyodide) mode */
+  .banner { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 32px; font-size: 12.5px;
+    color: var(--muted); background: var(--accent-soft); border-bottom: 1px solid var(--line); }
+  .banner b { color: var(--accent); }
+  .boot { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .boot .box { width: min(460px, 100%); }
+  .boot .logo { margin-bottom: 6px; }
+  .boot p { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
+  .boot ol { list-style: none; padding: 0; margin: 0; }
+  .boot li { display: flex; gap: 10px; padding: 7px 0; color: var(--faint); border-top: 1px solid var(--line); font-size: 13.5px; }
+  .boot li .ic { width: 18px; text-align: center; font-family: var(--mono); }
+  .boot li.active { color: var(--text); }
+  .boot li.active .ic::before { content: "…"; }
+  .boot li.done { color: var(--accent); }
+  .boot li.done .ic::before { content: "✓"; }
+  .boot li.fail { color: var(--bad); }
+  .boot li.fail .ic::before { content: "✗"; }
+  .boot li .detail { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .boot .err { margin-top: 16px; border: 1px solid rgba(255,122,122,.35); background: var(--bad-soft); border-radius: 10px; padding: 12px 14px; font-size: 13px; }
+  .boot .err button { margin-top: 10px; }
+  .runs td.ok { color: var(--good); } .runs td.bad { color: var(--bad); }
 
   /* Retrieval */
   .stage-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -135,7 +160,7 @@
   td { font-family: var(--mono); font-size: 12.5px; }
   td:first-child { font-family: var(--sans); }
   tr.hl td { background: var(--accent-soft); }
-  .tables { display: grid; gap: 20px; }
+  .tables { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .scroll { overflow-x: auto; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
   .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
@@ -170,6 +195,21 @@
   .msg { font-size: 13px; color: var(--muted); }
   .msg.err { color: var(--bad); }
   footer { color: var(--faint); font-size: 12px; text-align: center; padding: 20px; }
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; gap: 8px 14px; }
+    .tagline { display: none; }
+    nav { margin-left: 0; width: 100%; overflow-x: auto; }
+    nav button { padding: 6px 10px; white-space: nowrap; }
+    main { padding: 16px 14px 40px; }
+    .askbar { flex-direction: column; }
+    .askbar .btn { padding: 12px; }
+    .panel { padding: 14px; }
+    .timing { margin-left: 0; }
+    .chart, .axis { grid-template-columns: 96px minmax(0, 1fr) 44px; gap: 8px; }
+    .chart .name { font-size: 11.5px; }
+    .claim { grid-template-columns: 1fr; gap: 2px; }
+    .banner { padding: 8px 14px; }
+  }
 </style>
 </head>
 <body>
@@ -182,6 +222,8 @@
     <button role="tab" data-view="corpus" aria-selected="false">Corpus</button>
   </nav>
 </header>
+<div class="banner" id="staticbanner" hidden><span><b>Running entirely in your browser</b> with Pyodide: no server, same Python code as the API.</span>
+  <span>Answers use the extractive generator; the optional LLM needs the Python server because browsers cannot open sockets.</span></div>
 <main>
   <section class="view" id="view-ask">
     <form class="askbar" id="askform">
@@ -220,6 +262,12 @@
     <p class="sub" id="scoresub"></p>
     <div class="kpis" id="kpis"></div>
     <div class="panel scroll" id="scoretable"></div>
+    <div class="panel scroll" style="margin-top:20px">
+      <h2>Run the golden set now</h2>
+      <p class="sub">Re-runs all golden questions with the current code and checks the result hash against the recorded scorecard. Runs are kept in your history.</p>
+      <button class="btn ghost" type="button" id="runeval">Run golden eval</button> <span class="msg" id="evalmsg"></span>
+      <div id="runs" style="margin-top:12px"></div>
+    </div>
     <div class="panel" style="margin-top:20px"><h2>Every miss (nothing hidden)</h2><div id="misses"></div></div>
   </section>
 
@@ -243,17 +291,30 @@
     <div class="panel"><div class="docs" id="docs"></div></div>
     <div class="panel" style="margin-top:20px">
       <h2>Add your own document</h2>
-      <p class="sub">Saved to <code>user_docs/</code> and indexed immediately. Evals always use the built-in corpus only.</p>
+      <p class="sub">Saved to <code>user_docs/</code> (in the browser demo: your browser's IndexedDB) and indexed immediately. Evals always use the built-in corpus only.</p>
       <form class="add" id="addform">
         <input id="doctitle" maxlength="120" placeholder="Title" required>
         <textarea id="doctext" maxlength="20000" placeholder="Plain text or Markdown. Use '## Heading' lines for sections." required></textarea>
         <div><button class="btn ghost" type="submit">Add &amp; re-index</button> <span class="msg" id="addmsg"></span></div>
+      </form>
+      <h2 style="margin-top:22px">Reset demo data</h2>
+      <p class="sub">Removes the documents you added and your eval-run history. The built-in corpus and recorded results are untouched.</p>
+      <form class="add" id="resetform">
+        <div><button class="btn ghost" type="submit" id="resetbtn">Reset demo data</button> <span class="msg" id="resetmsg"></span></div>
       </form>
     </div>
   </section>
 </main>
 <footer>GroundTruth · deterministic hybrid retrieval · extractive answers with enforced citations · MIT</footer>
 <div class="tip" id="tip"></div>
+<div class="boot" id="boot" hidden>
+  <div class="box">
+    <div class="logo">GROUND<span>TRUTH</span></div>
+    <p>Starting the Python engine in your browser. The first visit downloads about 10 MB; later visits are cached.</p>
+    <ol id="bootsteps"></ol>
+    <div id="booterr"></div>
+  </div>
+</div>
 
 <script>
 const $ = (s, el = document) => el.querySelector(s);
@@ -293,7 +354,8 @@ $("#mode").addEventListener("click", e => {
 $("#rerank").addEventListener("change", () => { if ($("#q").value.trim()) ask(); });
 $("#askform").addEventListener("submit", e => { e.preventDefault(); ask(); });
 
-async function api(path, opts) {
+async function api(path, opts = {}) {
+  if (window.GT_STATIC) return staticApi(path, opts);
   const r = await fetch(path, opts);
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : (body.detail ? JSON.stringify(body.detail) : r.statusText));
@@ -434,6 +496,7 @@ async function loadScorecard() {
     ${kinds.map(k => `<tr><td>Correct: ${k.replace("_", "-")}</td><td>${fmt(m.all.by_kind[k])}</td><td>${fmt(m.dev.by_kind[k])}</td><td>${fmt(m.test.by_kind[k])}</td></tr>`).join("")}
     <tr><td>Latency p50 / p95 (ms, this machine)</td><td>${m.all.latency_ms_p50} / ${m.all.latency_ms_p95}</td><td></td><td></td></tr></tbody></table>`;
   const misses = sc.records.filter(r => !r.correct);
+  loadRuns();
   $("#misses").innerHTML = misses.length ? misses.map(r => `<div class="miss"><span class="tag">${esc(r.kind)}</span><span class="tag">${esc(r.split)}</span><span class="q">${esc(r.question)}</span>
      <div class="a">→ ${esc(r.answer)}</div></div>`).join("") : `<div class="empty">No misses.</div>`;
 }
@@ -504,11 +567,115 @@ async function engineInfo() {
   $("#llmwrap").hidden = !c.llm_available;
 }
 
+// ---------- live eval + reset ----------
+async function loadRuns() {
+  const { runs } = await api("/api/eval/runs");
+  $("#runs").innerHTML = runs.length ? `<table class="runs"><thead><tr><th>Run</th><th>Finished (UTC)</th><th>Seconds</th><th>Correct</th><th>Correctness</th><th>Results sha256</th><th>Matches recorded</th></tr></thead><tbody>
+    ${runs.slice().reverse().map(r => `<tr><td>#${r.id}</td><td>${esc(r.finished_at.replace("T", " ").replace("Z", ""))}</td><td>${fmt(r.seconds, 2)}</td><td>${r.correct}/${r.questions}</td>
+      <td>${fmt(r.metrics.answer_correctness)}</td><td>${esc(r.results_sha256.slice(0, 16))}…</td><td class="${r.matches_recorded ? "ok" : "bad"}">${r.matches_recorded ? "✓ identical" : "✗ differs"}</td></tr>`).join("")}</tbody></table>`
+    : `<div class="msg">No runs yet.</div>`;
+}
+$("#runeval").addEventListener("click", async () => {
+  const b = $("#runeval"), msg = $("#evalmsg");
+  b.disabled = true; msg.className = "msg"; msg.textContent = "Running every golden question…";
+  await new Promise(r => setTimeout(r, 40)); // let the message paint before the CPU-bound run
+  try {
+    const r = await api("/api/eval", { method: "POST" });
+    msg.textContent = `Run #${r.id}: ${r.correct}/${r.questions} correct in ${fmt(r.seconds, 2)} s — results hash ${r.matches_recorded ? "identical to" : "DIFFERENT from"} the recorded scorecard.`;
+    await loadRuns();
+  } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
+  finally { b.disabled = false; }
+});
+$("#resetform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("#resetmsg");
+  try {
+    const r = await api("/api/reset", { method: "POST" });
+    msg.className = "msg"; msg.textContent = `Removed ${r.removed_documents} document(s)${r.cleared_eval_runs ? " and the eval-run history" : ""}.`;
+    loadCorpus(); engineInfo();
+  } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
+});
+
+// ---------- browser (Pyodide) mode ----------
+let py = null, web = null;
+function syncFS(populate) {
+  return new Promise((resolve, reject) => py.FS.syncfs(populate, err => err ? reject(err) : resolve()));
+}
+async function staticApi(path, opts) {
+  const out = JSON.parse(web.handle(opts.method || "GET", path, opts.body || null));
+  if (out.write) await syncFS(false); // persist user docs / eval runs to IndexedDB after every write
+  if (out.status >= 400) {
+    const d = out.body && out.body.detail;
+    throw new Error(typeof d === "string" ? d : JSON.stringify(d));
+  }
+  return out.body;
+}
+function withTimeout(promise, ms, what) {
+  return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(what + " timed out")), ms))]);
+}
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = resolve; s.onerror = () => reject(new Error("could not download " + src));
+    document.head.appendChild(s);
+  });
+}
+const BOOT_STEPS = [["engine", "Downloading the Python engine (Pyodide)"], ["bundle", "Loading GroundTruth code, corpus and golden set"],
+  ["storage", "Opening browser storage (IndexedDB)"], ["index", "Building the search index"], ["ready", "Ready"]];
+function bootStep(key, state, detail = "") {
+  const li = $(`#bootsteps li[data-k="${key}"]`);
+  li.className = state; if (detail) li.querySelector(".detail").textContent = detail;
+}
+async function bootStatic() {
+  const cfg = window.GT_STATIC;
+  $("#boot").hidden = false; $("#staticbanner").hidden = false;
+  $("#bootsteps").innerHTML = BOOT_STEPS.map(([k, l]) => `<li data-k="${k}"><span class="ic"></span><span>${l}</span><span class="detail"></span></li>`).join("");
+  let current = "engine";
+  try {
+    const t0 = performance.now();
+    bootStep("engine", "active");
+    await withTimeout(loadScript(cfg.pyodide + "pyodide.js"), 45000, "Downloading pyodide.js");
+    py = await withTimeout(loadPyodide({ indexURL: cfg.pyodide }), 120000, "Starting Pyodide");
+    bootStep("engine", "done", ((performance.now() - t0) / 1000).toFixed(1) + " s");
+    current = "bundle"; bootStep("bundle", "active");
+    const res = await withTimeout(fetch(cfg.bundle), 45000, "Downloading the GroundTruth bundle");
+    if (!res.ok) throw new Error(`could not download ${cfg.bundle} (HTTP ${res.status})`);
+    const buf = await res.arrayBuffer();
+    py.unpackArchive(buf, "zip", { extractDir: "/home/pyodide/gt" });
+    bootStep("bundle", "done", Math.round(buf.byteLength / 1024) + " KB");
+    current = "storage"; bootStep("storage", "active");
+    py.FS.mkdirTree("/gtstate");
+    py.FS.mount(py.FS.filesystems.IDBFS, {}, "/gtstate");
+    await syncFS(true);
+    bootStep("storage", "done");
+    current = "index"; bootStep("index", "active");
+    await new Promise(r => setTimeout(r, 20));
+    py.runPython("import sys\nif '/home/pyodide/gt' not in sys.path: sys.path.insert(0, '/home/pyodide/gt')");
+    web = py.pyimport("web");
+    const health = JSON.parse(web.init("/gtstate"));
+    bootStep("index", "done", health.chunks + " chunks");
+    bootStep("ready", "done", "build " + cfg.build);
+    setTimeout(() => { $("#boot").hidden = true; }, 250);
+    return true;
+  } catch (err) {
+    bootStep(current, "fail");
+    console.warn("GroundTruth failed to start:", err);
+    $("#booterr").innerHTML = `<div class="err"><b>The in-browser engine could not start.</b><br>${esc(err.message || String(err))}.<br>
+      The Python runtime is loaded from cdn.jsdelivr.net; check your connection or any content blocker, then retry.<br>
+      <button class="btn ghost" type="button" onclick="location.reload()">Retry</button></div>`;
+    return false;
+  }
+}
+
 // ---------- boot ----------
-engineInfo();
-const hash = location.hash.slice(1);
-if (hash.startsWith("ask?q=")) { $("#q").value = decodeURIComponent(hash.slice(6)); ask(); }
-else if (["scorecard", "ablation", "corpus"].includes(hash)) show(hash);
+function start() {
+  engineInfo();
+  const hash = location.hash.slice(1);
+  if (hash.startsWith("ask?q=")) { $("#q").value = decodeURIComponent(hash.slice(6)); ask(); }
+  else if (["scorecard", "ablation", "corpus"].includes(hash)) show(hash);
+}
+if (window.GT_STATIC) bootStatic().then(ok => { if (ok) start(); });
+else start();
 </script>
 </body>
 </html>
