@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 84" width="440" height="84" role="img" aria-label="Try it live in your browser">
+<defs>
+  <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/>
+  </linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="-200" y1="0" x2="0" y2="0">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    <animateTransform attributeName="gradientTransform" type="translate" values="0 0;700 0;700 0" keyTimes="0;.6;1" dur="3.2s" repeatCount="indefinite"/>
+  </linearGradient>
+</defs>
+<rect x="12" y="12" width="416" height="60" rx="30" fill="url(#brand)" opacity=".5" filter="url(#glow)">
+  <animate attributeName="opacity" values=".3;.75;.3" dur="2.6s" repeatCount="indefinite"/></rect>
+<rect x="12" y="12" width="416" height="60" rx="30" fill="url(#brand)"/>
+<rect x="12" y="12" width="416" height="60" rx="30" fill="url(#sweep)"/>
+<circle cx="58" cy="42" r="17" fill="#04111a" fill-opacity=".85"/>
+<path d="M52 33 L66 42 L52 51 Z" fill="#5eead4"/>
+<text x="246" y="49" text-anchor="middle" font-family="'Segoe UI','Inter',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="750" fill="#04111a">Try it live in your browser</text>
+</svg>
