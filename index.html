@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroundTruth — RAG that proves every sentence</title>
+<link rel="icon" href="data:,">
+<script>window.GT_STATIC = {"pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/", "bundle": "groundtruth-554d083ad1fe.zip", "build": "554d083ad1fe"};</script>
+
+<style>
+  :root {
+    --bg: #07090d; --panel: #0e1218; --panel-2: #131923; --line: #1f2733; --line-2: #2a3444;
+    --text: #e6ebf2; --muted: #8b96a8; --faint: #5d6878;
+    --accent: #4fd1c5; --accent-ink: #062a27; --accent-soft: rgba(79, 209, 197, .12);
+    --warn: #f5b454; --warn-soft: rgba(245, 180, 84, .10);
+    --conflict: #c4a1ff; --conflict-soft: rgba(196, 161, 255, .10);
+    --bad: #ff7a7a; --bad-soft: rgba(255, 122, 122, .10);
+    --good: #6ee7a8;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.55 var(--sans); }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+    background: radial-gradient(1200px 600px at 15% -10%, rgba(79,209,197,.10), transparent 60%),
+                radial-gradient(900px 500px at 110% 10%, rgba(196,161,255,.07), transparent 60%); }
+  a { color: var(--accent); }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  header { display: flex; align-items: center; gap: 28px; padding: 18px 32px; border-bottom: 1px solid var(--line);
+    background: rgba(7,9,13,.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+  .brand { display: flex; align-items: baseline; gap: 12px; }
+  .logo { font-weight: 800; letter-spacing: .22em; font-size: 15px; }
+  .logo span { color: var(--accent); }
+  .tagline { color: var(--muted); font-size: 13px; }
+  nav { display: flex; gap: 4px; margin-left: auto; }
+  nav button { background: none; border: 1px solid transparent; padding: 7px 14px; border-radius: 8px; color: var(--muted); cursor: pointer; }
+  nav button:hover { color: var(--text); }
+  nav button[aria-selected="true"] { color: var(--text); border-color: var(--line-2); background: var(--panel-2); }
+
+  main { max-width: 1380px; margin: 0 auto; padding: 26px 32px 60px; }
+  .view[hidden] { display: none; }
+  h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+
+  /* Ask bar */
+  .askbar { display: flex; gap: 10px; }
+  .askbar input { flex: 1; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; padding: 14px 16px; font-size: 16px; }
+  .askbar input::placeholder { color: var(--faint); }
+  .btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 12px; padding: 0 22px; font-weight: 700; cursor: pointer; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .btn.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--line-2); padding: 8px 14px; font-weight: 600; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 12px 0 6px; color: var(--muted); font-size: 13px; }
+  .seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--line-2); border-radius: 9px; overflow: hidden; }
+  .seg button { background: none; border: 0; padding: 5px 12px; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); }
+  label.toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 22px; }
+  .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: var(--muted); cursor: pointer; font-size: 12.5px; }
+  .chip:hover { color: var(--text); border-color: var(--line-2); }
+  .chip b { font-weight: 600; color: var(--faint); margin-right: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } header { flex-wrap: wrap; } }
+  .grid > .panel { min-width: 0; }
+
+  /* Browser (Pyodide) mode */
+  .banner { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 32px; font-size: 12.5px;
+    color: var(--muted); background: var(--accent-soft); border-bottom: 1px solid var(--line); }
+  .banner b { color: var(--accent); }
+  .boot { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .boot .box { width: min(460px, 100%); }
+  .boot .logo { margin-bottom: 6px; }
+  .boot p { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
+  .boot ol { list-style: none; padding: 0; margin: 0; }
+  .boot li { display: flex; gap: 10px; padding: 7px 0; color: var(--faint); border-top: 1px solid var(--line); font-size: 13.5px; }
+  .boot li .ic { width: 18px; text-align: center; font-family: var(--mono); }
+  .boot li.active { color: var(--text); }
+  .boot li.active .ic::before { content: "…"; }
+  .boot li.done { color: var(--accent); }
+  .boot li.done .ic::before { content: "✓"; }
+  .boot li.fail { color: var(--bad); }
+  .boot li.fail .ic::before { content: "✗"; }
+  .boot li .detail { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .boot .err { margin-top: 16px; border: 1px solid rgba(255,122,122,.35); background: var(--bad-soft); border-radius: 10px; padding: 12px 14px; font-size: 13px; }
+  .boot .err button { margin-top: 10px; }
+  .runs td.ok { color: var(--good); } .runs td.bad { color: var(--bad); }
+
+  /* Retrieval */
+  .stage-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+  .stage-tabs button { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; color: var(--muted); cursor: pointer; font-size: 12.5px; }
+  .stage-tabs button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+  .terms { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .terms code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; margin-right: 4px; color: var(--text); }
+  .card { border: 1px solid var(--line); background: var(--panel-2); border-radius: 11px; padding: 12px 13px; margin-bottom: 9px;
+    opacity: 0; transform: translateY(6px); animation: rise .45s ease forwards; cursor: pointer; }
+  .card:hover { border-color: var(--line-2); }
+  .card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .card.dim .cid { color: var(--muted); }
+  .card.cited .rank { background: var(--accent); color: var(--accent-ink); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .card-head { display: flex; align-items: center; gap: 9px; }
+  .rank { font-family: var(--mono); font-size: 11.5px; min-width: 26px; text-align: center; border-radius: 6px; padding: 1px 5px; background: var(--line); color: var(--muted); }
+  .cid { font-family: var(--mono); font-size: 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .score { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap; }
+  .meta { color: var(--faint); font-size: 12px; margin: 3px 0 6px; }
+  .snippet { color: var(--muted); font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .feats { display: grid; grid-template-columns: 72px 1fr 46px; gap: 3px 8px; margin-top: 9px; font-size: 11.5px; align-items: center; }
+  .feats .fl { color: var(--faint); }
+  .feats .fv { font-family: var(--mono); color: var(--muted); text-align: right; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 0 3px 3px 0; }
+  .ranks { font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-top: 6px; }
+
+  /* Answer */
+  .status { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .pill { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 3px 10px; }
+  .pill.ok { background: var(--accent-soft); color: var(--accent); }
+  .pill.refuse { background: var(--warn-soft); color: var(--warn); }
+  .pill.disagree { background: var(--conflict-soft); color: var(--conflict); }
+  .meter { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+  .meter .track { position: relative; width: 140px; height: 6px; background: var(--line); border-radius: 3px; }
+  .meter .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--accent); }
+  .meter .thr { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--warn); }
+  .answer { font-size: 16.5px; line-height: 1.7; }
+  .sent { opacity: 0; animation: rise .5s ease forwards; display: inline; }
+  .sent .txt { border-bottom: 1px dashed transparent; }
+  .sent:hover .txt { border-bottom-color: var(--line-2); }
+  .cite { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 19px; padding: 0 5px; margin: 0 2px;
+    border-radius: 6px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font: 600 11.5px var(--mono);
+    cursor: pointer; vertical-align: 2px; }
+  .cite:hover, .cite.active { background: var(--accent); color: var(--accent-ink); }
+  .refusal { border: 1px solid rgba(245,180,84,.35); background: var(--warn-soft); border-radius: 12px; padding: 16px 18px; }
+  .refusal h3 { margin: 0 0 4px; color: var(--warn); font-size: 17px; }
+  .refusal p { margin: 4px 0 0; color: var(--muted); }
+  .conflict { border: 1px solid rgba(196,161,255,.35); background: var(--conflict-soft); border-radius: 12px; padding: 14px 16px; margin-top: 16px; }
+  .conflict h3 { margin: 0 0 8px; color: var(--conflict); font-size: 14px; }
+  .claim { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(196,161,255,.15); font-size: 13.5px; }
+  .claim:first-of-type { border-top: 0; }
+  .claim .when { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .newest { display: inline-block; margin-left: 6px; font-size: 10.5px; font-weight: 700; color: var(--conflict); text-transform: uppercase; letter-spacing: .06em; }
+  .flagged { margin-top: 16px; border: 1px solid rgba(255,122,122,.3); background: var(--bad-soft); border-radius: 12px; padding: 12px 16px; font-size: 13.5px; }
+  .flagged h3 { margin: 0 0 6px; color: var(--bad); font-size: 13px; }
+  .flagged li { margin: 4px 0; } .flagged s { color: var(--muted); }
+  .notes { margin-top: 12px; color: var(--faint); font-size: 12.5px; }
+  .evidence { margin-top: 18px; }
+  .evidence .doc { color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+  .evidence .doc b { color: var(--text); font-weight: 600; }
+  .evidence .body { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 14px; color: var(--muted); }
+  .evidence mark { background: rgba(79,209,197,.22); color: var(--text); border-radius: 3px; padding: 1px 2px; box-shadow: 0 0 0 1px rgba(79,209,197,.5); }
+  .empty { color: var(--faint); padding: 24px 4px; text-align: center; }
+  .timing { font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-left: auto; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  td { font-family: var(--mono); font-size: 12.5px; }
+  td:first-child { font-family: var(--sans); }
+  tr.hl td { background: var(--accent-soft); }
+  .tables { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .scroll { overflow-x: auto; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .kpi .v { font-size: 26px; font-weight: 700; font-family: var(--mono); }
+  .kpi .l { color: var(--muted); font-size: 12px; }
+  .sub { color: var(--muted); font-size: 13px; margin: -4px 0 14px; max-width: 900px; }
+  .miss { border-top: 1px solid var(--line); padding: 9px 0; font-size: 13px; }
+  .miss .q { color: var(--text); } .miss .a { color: var(--faint); font-size: 12.5px; }
+  .tag { font: 600 10.5px var(--mono); text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); border-radius: 5px; padding: 0 5px; margin-right: 6px; }
+
+  /* Ablation chart */
+  .chart { display: grid; grid-template-columns: 290px 1fr 60px; gap: 8px 12px; align-items: center; margin: 6px 0 4px; }
+  .chart .name { color: var(--muted); font-size: 13px; text-align: right; }
+  .chart .track { height: 22px; position: relative; cursor: crosshair; }
+  .chart .track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed var(--line-2); }
+  .chart .dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--panel); }
+  .chart .track:hover .dot { transform: scale(1.3); }
+  .chart .val { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+  .axis { display: grid; grid-template-columns: 290px 1fr 60px; gap: 12px; color: var(--faint); font: 11px var(--mono); }
+  .axis div:nth-child(2) { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 4px; }
+  .tip { position: fixed; pointer-events: none; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 10px; font-size: 12px; z-index: 50; display: none; }
+
+  /* Corpus */
+  .docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+  .doc-row { background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 8px 11px; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+  .doc-row .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .doc-row .d { color: var(--faint); font: 11.5px var(--mono); }
+  .doc-row button { background: none; border: 0; color: var(--bad); cursor: pointer; font-size: 12px; }
+  form.add { display: grid; gap: 10px; max-width: 760px; }
+  form.add input, form.add textarea { background: var(--bg); border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px; }
+  form.add textarea { min-height: 150px; resize: vertical; }
+  .msg { font-size: 13px; color: var(--muted); }
+  .msg.err { color: var(--bad); }
+  footer { color: var(--faint); font-size: 12px; text-align: center; padding: 20px; }
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; gap: 8px 14px; }
+    .tagline { display: none; }
+    nav { margin-left: 0; width: 100%; overflow-x: auto; }
+    nav button { padding: 6px 10px; white-space: nowrap; }
+    main { padding: 16px 14px 40px; }
+    .askbar { flex-direction: column; }
+    .askbar .btn { padding: 12px; }
+    .panel { padding: 14px; }
+    .timing { margin-left: 0; }
+    .chart, .axis { grid-template-columns: 96px minmax(0, 1fr) 44px; gap: 8px; }
+    .chart .name { font-size: 11.5px; }
+    .claim { grid-template-columns: 1fr; gap: 2px; }
+    .banner { padding: 8px 14px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">GROUND<span>TRUTH</span></div><div class="tagline">RAG that proves every sentence</div></div>
+  <nav role="tablist">
+    <button role="tab" data-view="ask" aria-selected="true">Ask</button>
+    <button role="tab" data-view="scorecard" aria-selected="false">Eval scorecard</button>
+    <button role="tab" data-view="ablation" aria-selected="false">Ablation</button>
+    <button role="tab" data-view="corpus" aria-selected="false">Corpus</button>
+  </nav>
+</header>
+<div class="banner" id="staticbanner" hidden><span><b>Running entirely in your browser</b> with Pyodide: no server, same Python code as the API.</span>
+  <span>Answers use the extractive generator; the optional LLM needs the Python server because browsers cannot open sockets.</span></div>
+<main>
+  <section class="view" id="view-ask">
+    <form class="askbar" id="askform">
+      <input id="q" autocomplete="off" maxlength="500" placeholder="Ask about Northwind HR, HelixDB, Port Avalon, or the Aurora-7 mission…" aria-label="Question">
+      <button class="btn" id="askbtn" type="submit">Ask</button>
+    </form>
+    <div class="controls">
+      <span>Retrieval</span>
+      <div class="seg" id="mode">
+        <button type="button" data-mode="hybrid" aria-pressed="true">Hybrid</button>
+        <button type="button" data-mode="bm25" aria-pressed="false">BM25</button>
+        <button type="button" data-mode="vector" aria-pressed="false">Vector</button>
+      </div>
+      <label class="toggle"><input type="checkbox" id="rerank" checked> Reranker</label>
+      <label class="toggle" id="llmwrap" hidden><input type="checkbox" id="llm"> Draft with LLM (still citation-checked)</label>
+      <span class="timing" id="engineinfo"></span>
+    </div>
+    <div class="chips" id="examples"></div>
+    <div class="grid">
+      <div class="panel">
+        <h2>Retrieval pipeline</h2>
+        <div class="stage-tabs" id="stagetabs"></div>
+        <div class="terms" id="terms"></div>
+        <div id="chunks"><div class="empty">Retrieved chunks appear here with every stage's scores.</div></div>
+      </div>
+      <div class="panel">
+        <h2>Grounded answer</h2>
+        <div id="answer"><div class="empty">Ask a question. Every sentence will carry citations you can click to see the exact supporting text.</div></div>
+        <div class="evidence" id="evidence"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-scorecard" hidden>
+    <h2>Golden-set scorecard</h2>
+    <p class="sub" id="scoresub"></p>
+    <div class="kpis" id="kpis"></div>
+    <div class="panel scroll" id="scoretable"></div>
+    <div class="panel scroll" style="margin-top:20px">
+      <h2>Run the golden set now</h2>
+      <p class="sub">Re-runs all golden questions with the current code and checks the result hash against the recorded scorecard. Runs are kept in your history.</p>
+      <button class="btn ghost" type="button" id="runeval">Run golden eval</button> <span class="msg" id="evalmsg"></span>
+      <div id="runs" style="margin-top:12px"></div>
+    </div>
+    <div class="panel" style="margin-top:20px"><h2>Every miss (nothing hidden)</h2><div id="misses"></div></div>
+  </section>
+
+  <section class="view" id="view-ablation" hidden>
+    <h2>Ablation study</h2>
+    <p class="sub">Same golden questions, same thresholds; only the named component changes. Numbers are read from <code>evals/results/ablation.json</code>, produced by <code>python -m groundtruth ablate --save</code>.</p>
+    <div class="panel">
+      <div class="controls" style="margin-top:0"><span>Metric</span><div class="seg" id="metricseg"></div><span>Regime</span><div class="seg" id="regimeseg"></div></div>
+      <div id="chart"></div>
+    </div>
+    <div class="tables" style="margin-top:20px">
+      <div class="panel scroll"><h2>Default regime (top-5 chunks) — all questions</h2><div id="abl-all"></div></div>
+      <div class="panel scroll"><h2>Default regime — held-out test split</h2><div id="abl-test"></div></div>
+      <div class="panel scroll"><h2>Top-1 stress regime — answer from the first-ranked chunk only</h2><div id="abl-stress"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-corpus" hidden>
+    <h2>Corpus</h2>
+    <p class="sub" id="corpussub"></p>
+    <div class="panel"><div class="docs" id="docs"></div></div>
+    <div class="panel" style="margin-top:20px">
+      <h2>Add your own document</h2>
+      <p class="sub">Saved to <code>user_docs/</code> (in the browser demo: your browser's IndexedDB) and indexed immediately. Evals always use the built-in corpus only.</p>
+      <form class="add" id="addform">
+        <input id="doctitle" maxlength="120" placeholder="Title" required>
+        <textarea id="doctext" maxlength="20000" placeholder="Plain text or Markdown. Use '## Heading' lines for sections." required></textarea>
+        <div><button class="btn ghost" type="submit">Add &amp; re-index</button> <span class="msg" id="addmsg"></span></div>
+      </form>
+      <h2 style="margin-top:22px">Reset demo data</h2>
+      <p class="sub">Removes the documents you added and your eval-run history. The built-in corpus and recorded results are untouched.</p>
+      <form class="add" id="resetform">
+        <div><button class="btn ghost" type="submit" id="resetbtn">Reset demo data</button> <span class="msg" id="resetmsg"></span></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>GroundTruth · deterministic hybrid retrieval · extractive answers with enforced citations · MIT</footer>
+<div class="tip" id="tip"></div>
+<div class="boot" id="boot" hidden>
+  <div class="box">
+    <div class="logo">GROUND<span>TRUTH</span></div>
+    <p>Starting the Python engine in your browser. The first visit downloads about 10 MB; later visits are cached.</p>
+    <ol id="bootsteps"></ol>
+    <div id="booterr"></div>
+  </div>
+</div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (v, d = 3) => v === null || v === undefined ? "n/a" : Number(v).toFixed(d);
+const state = { mode: "hybrid", trace: null, stage: "final", citeNums: {}, scorecard: null, ablation: null, metric: "answer_correctness", regime: "rows" };
+
+const EXAMPLES = [
+  ["answer", "How many voting replicas can a HelixDB 3.x cluster have?"],
+  ["conflict", "How thick is Tethra's ice shell?"],
+  ["conflict", "How much does a single bus ride cost in Port Avalon?"],
+  ["near-dup", "What is the default port of HelixDB 2.x?"],
+  ["refuse", "What is Northwind's parental leave policy?"],
+  ["answer", "Who is the principal investigator of Aurora-7?"],
+];
+
+// ---------- navigation ----------
+document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+function show(view) {
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
+  document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== "view-" + view);
+  if (view === "scorecard" && !state.scorecard) loadScorecard();
+  if (view === "ablation" && !state.ablation) loadAblation();
+  if (view === "corpus") loadCorpus();
+  history.replaceState(null, "", "#" + view);
+}
+
+// ---------- ask ----------
+$("#examples").innerHTML = EXAMPLES.map(([k, q]) => `<button class="chip" type="button" data-q="${esc(q)}"><b>${k}</b>${esc(q)}</button>`).join("");
+$("#examples").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) { $("#q").value = c.dataset.q; ask(); } });
+$("#mode").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.mode = b.dataset.mode;
+  $("#mode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  if ($("#q").value.trim()) ask();
+});
+$("#rerank").addEventListener("change", () => { if ($("#q").value.trim()) ask(); });
+$("#askform").addEventListener("submit", e => { e.preventDefault(); ask(); });
+
+async function api(path, opts = {}) {
+  if (window.GT_STATIC) return staticApi(path, opts);
+  const r = await fetch(path, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : (body.detail ? JSON.stringify(body.detail) : r.statusText));
+  return body;
+}
+
+async function ask() {
+  const question = $("#q").value.trim();
+  if (!question) return;
+  $("#askbtn").disabled = true;
+  try {
+    const trace = await api("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, mode: state.mode, rerank: $("#rerank").checked, use_llm: $("#llm").checked }) });
+    state.trace = trace;
+    state.stage = trace.settings.rerank ? "reranked" : "fused";
+    renderTrace();
+    history.replaceState(null, "", "#ask?q=" + encodeURIComponent(question));
+  } catch (err) {
+    $("#answer").innerHTML = `<div class="flagged"><h3>Request failed</h3>${esc(err.message)}</div>`;
+  } finally { $("#askbtn").disabled = false; }
+}
+
+function citeNumbers(ans) {
+  const nums = {}; let n = 0;
+  ans.sentences.forEach(s => s.citations.forEach(c => { if (!(c.chunk_id in nums)) nums[c.chunk_id] = ++n; }));
+  return nums;
+}
+
+function renderTrace() {
+  const t = state.trace, a = t.answer;
+  state.citeNums = citeNumbers(a);
+  $("#terms").innerHTML = "query terms " + t.query_terms.map(x => `<code>${esc(x)}</code>`).join("") +
+    `<span style="float:right">${fmt(t.timings.total_ms, 1)} ms</span>`;
+  renderStages();
+  renderAnswer();
+  const first = a.sentences[0]?.citations[0];
+  if (first) showEvidence(first.chunk_id, first.start, first.end);
+  else $("#evidence").innerHTML = "";
+}
+
+const STAGES = [["reranked", "Reranked"], ["fused", "RRF fusion"], ["bm25", "BM25"], ["vector", "TF-IDF vector"]];
+function renderStages() {
+  const t = state.trace;
+  $("#stagetabs").innerHTML = STAGES.filter(([k]) => k !== "reranked" || t.settings.rerank)
+    .map(([k, l]) => `<button type="button" data-stage="${k}" aria-pressed="${state.stage === k}">${l} <span style="color:var(--faint)">${t.stages[k].length}</span></button>`).join("");
+  $("#stagetabs").onclick = e => { const b = e.target.closest("button"); if (b) { state.stage = b.dataset.stage; renderStages(); } };
+  const finalIds = new Set(t.stages.final.map(x => x.chunk_id));
+  const items = t.stages[state.stage];
+  if (!items.length) { $("#chunks").innerHTML = `<div class="empty">No chunk shares a term with the question.</div>`; return; }
+  $("#chunks").innerHTML = items.map((h, i) => {
+    const c = t.chunks[h.chunk_id] || {};
+    const cited = h.chunk_id in state.citeNums;
+    let score = "", extra = "";
+    if (state.stage === "reranked") {
+      score = "rerank " + fmt(h.score);
+      extra = `<div class="feats">${Object.entries(h.features).map(([k, v]) =>
+        `<span class="fl">${k}</span><span class="bar" title="${k} = ${fmt(v)} × weight → ${fmt(h.contributions[k])}"><i style="width:${Math.round(v * 100)}%"></i></span><span class="fv">+${fmt(h.contributions[k])}</span>`).join("")}</div>
+        <div class="ranks">first-stage rank ${h.first_stage_rank} → ${h.rank}</div>`;
+    } else if (state.stage === "fused") {
+      score = "rrf " + fmt(h.rrf, 4);
+      extra = `<div class="ranks">bm25 #${h.bm25_rank ?? "–"} · vector #${h.vector_rank ?? "–"}</div>`;
+    } else score = (state.stage === "bm25" ? "bm25 " : "cos ") + fmt(h.score);
+    const text = c.text ? `<div class="snippet">${esc(c.text)}</div>` : `<div class="snippet" style="font-style:italic">not in final top-k</div>`;
+    return `<div class="card ${cited ? "cited" : ""} ${finalIds.has(h.chunk_id) ? "" : "dim"}" data-cid="${esc(h.chunk_id)}" style="animation-delay:${i * 60}ms">
+      <div class="card-head"><span class="rank">${cited ? "[" + state.citeNums[h.chunk_id] + "]" : "#" + h.rank}</span><span class="cid">${esc(h.chunk_id)}</span><span class="score">${score}</span></div>
+      ${c.title ? `<div class="meta">${esc(c.title)}${c.date ? " · " + esc(c.date) : ""}</div>` : ""}${text}${extra}</div>`;
+  }).join("");
+  $("#chunks").onclick = e => { const card = e.target.closest(".card"); if (card && t.chunks[card.dataset.cid]) showEvidence(card.dataset.cid); };
+}
+
+function renderAnswer() {
+  const t = state.trace, a = t.answer, thr = t.settings.refuse_threshold;
+  const conf = Math.max(0, Math.min(1, a.confidence));
+  const meter = `<div class="meter">confidence <div class="track"><div class="fill" style="width:${conf * 100}%;background:${conf < thr ? "var(--warn)" : "var(--accent)"}"></div><div class="thr" style="left:${thr * 100}%" title="refusal threshold ${thr}"></div></div>${fmt(conf, 2)} / threshold ${fmt(thr, 2)}</div>`;
+  let html = `<div class="status">${a.refused ? `<span class="pill refuse">Refused</span>` : `<span class="pill ok">Grounded · ${a.sentences.length} sentence${a.sentences.length === 1 ? "" : "s"}</span>`}
+    ${a.contradictions.length ? `<span class="pill disagree">Sources disagree</span>` : ""}${meter}<span class="timing">${esc(a.generator)}</span></div>`;
+  if (a.refused) {
+    html += `<div class="refusal"><h3>Not in the documents</h3><div>${esc(a.text)}</div><p>${esc(a.refusal_reason)}</p></div>`;
+  } else {
+    html += `<div class="answer" id="answertext">${a.sentences.map((s, i) =>
+      `<span class="sent" style="animation-delay:${200 + i * 420}ms"><span class="txt">${esc(s.text)}</span>${s.citations.map(c =>
+        `<button class="cite" type="button" data-cid="${esc(c.chunk_id)}" data-s="${c.start}" data-e="${c.end}" title="${esc(c.chunk_id)} · support ${fmt(c.support, 2)}">${state.citeNums[c.chunk_id]}</button>`).join("")} </span>`).join("")}</div>`;
+  }
+  for (const c of a.contradictions) {
+    html += `<div class="conflict"><h3>⚠ The sources disagree — both claims shown, nothing merged</h3>${c.claims.map(cl =>
+      `<div class="claim"><div class="when">${esc(cl.date || "undated")}${cl.chunk_id === c.newest_chunk_id ? `<span class="newest">newest</span>` : ""}</div>
+       <div>${esc(cl.text)} <button class="cite" type="button" data-cid="${esc(cl.chunk_id)}">${state.citeNums[cl.chunk_id] ?? "↗"}</button><div class="meta">${esc(cl.title)}</div></div></div>`).join("")}</div>`;
+  }
+  if (a.flagged.length) {
+    html += `<div class="flagged"><h3>Dropped by citation enforcement</h3><ul>${a.flagged.map(f => `<li><s>${esc(f.text)}</s> — ${esc(f.reason)}</li>`).join("")}</ul></div>`;
+  }
+  if (a.notes.length) html += `<div class="notes">${a.notes.map(esc).join("<br>")}</div>`;
+  $("#answer").innerHTML = html;
+  $("#answer").onclick = e => {
+    const b = e.target.closest(".cite"); if (!b) return;
+    showEvidence(b.dataset.cid, b.dataset.s !== undefined ? +b.dataset.s : null, b.dataset.e !== undefined ? +b.dataset.e : null);
+  };
+}
+
+function showEvidence(cid, start = null, end = null) {
+  const c = state.trace.chunks[cid]; if (!c) return;
+  if (start === null) { // find a citation span for this chunk, if any
+    for (const s of state.trace.answer.sentences) for (const ci of s.citations) if (ci.chunk_id === cid && start === null) { start = ci.start; end = ci.end; }
+  }
+  if (start === null) { // contradiction claims: highlight the claim text
+    for (const x of state.trace.answer.contradictions) for (const cl of x.claims) if (cl.chunk_id === cid && start === null) {
+      const i = c.text.indexOf(cl.text); if (i >= 0) { start = i; end = i + cl.text.length; }
+    }
+  }
+  const body = start === null ? esc(c.text) : esc(c.text.slice(0, start)) + `<mark>${esc(c.text.slice(start, end))}</mark>` + esc(c.text.slice(end));
+  $("#evidence").innerHTML = `<h2>Evidence ${cid in state.citeNums ? "[" + state.citeNums[cid] + "]" : ""}</h2>
+    <div class="doc"><b>${esc(c.title)}</b> · ${esc(c.date || "undated")} · <span style="font-family:var(--mono)">${esc(cid)}</span>${c.sections.length ? " · § " + c.sections.map(esc).join(", ") : ""}</div>
+    <div class="body">${body}</div>`;
+  document.querySelectorAll(".card").forEach(el => el.classList.toggle("active", el.dataset.cid === cid));
+  document.querySelectorAll(".cite").forEach(el => el.classList.toggle("active", el.dataset.cid === cid));
+}
+
+// ---------- scorecard ----------
+const METRICS = [
+  ["recall_at_1", "Doc recall@1"], ["recall_at_k", "Doc recall@5"], ["mrr", "Doc MRR"],
+  ["evidence_recall_at_k", "Evidence recall@5"], ["evidence_mrr", "Evidence MRR"],
+  ["answer_correctness", "Answer correctness"], ["citation_precision", "Citation precision"],
+  ["citation_coverage", "Citation coverage"], ["faithfulness", "Faithfulness"],
+  ["correctness_lexical", "Correctness: high-overlap questions"], ["correctness_paraphrased", "Correctness: paraphrased questions"],
+  ["answered_accuracy", "Accuracy when it answers"],
+  ["refusal_accuracy", "Refusal accuracy"], ["refusal_recall", "Refusal recall (must-refuse)"],
+  ["false_refusal_rate", "False-refusal rate"], ["contradiction_detection", "Contradiction detection"],
+];
+async function loadScorecard() {
+  try { state.scorecard = await api("/api/scorecard"); } catch (e) { $("#scoretable").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  const sc = state.scorecard, m = sc.metrics;
+  $("#scoresub").innerHTML = `${m.all.n} golden questions (${m.dev.n} dev used for tuning, ${m.test.n} held-out test; ${m.all.n_paraphrased} paraphrased, i.e. under 75% term overlap with their source). Deterministic — results sha256 <code>${esc(sc.results_sha256.slice(0, 16))}…</code>, index <code>${esc(sc.index_fingerprint)}</code>.`;
+  $("#kpis").innerHTML = [["answer_correctness", "Answer correctness"], ["answered_accuracy", "Accuracy when it answers"], ["correctness_paraphrased", "Paraphrased questions"], ["faithfulness", "Faithfulness"], ["refusal_accuracy", "Refusal accuracy"], ["contradiction_detection", "Contradictions surfaced"]]
+    .map(([k, l]) => `<div class="kpi"><div class="v">${fmt(m.all[k])}</div><div class="l">${l} · test ${fmt(m.test[k])}</div></div>`).join("");
+  const kinds = Object.keys(m.all.by_kind);
+  $("#scoretable").innerHTML = `<table><thead><tr><th>Metric</th><th>All</th><th>Dev</th><th>Test (held-out)</th></tr></thead><tbody>
+    ${METRICS.map(([k, l]) => `<tr><td>${l}</td><td>${fmt(m.all[k])}</td><td>${fmt(m.dev[k])}</td><td>${fmt(m.test[k])}</td></tr>`).join("")}
+    ${kinds.map(k => `<tr><td>Correct: ${k.replace("_", "-")}</td><td>${fmt(m.all.by_kind[k])}</td><td>${fmt(m.dev.by_kind[k])}</td><td>${fmt(m.test.by_kind[k])}</td></tr>`).join("")}
+    <tr><td>Latency p50 / p95 (ms, this machine)</td><td>${m.all.latency_ms_p50} / ${m.all.latency_ms_p95}</td><td></td><td></td></tr></tbody></table>`;
+  const misses = sc.records.filter(r => !r.correct);
+  loadRuns();
+  $("#misses").innerHTML = misses.length ? misses.map(r => `<div class="miss"><span class="tag">${esc(r.kind)}</span><span class="tag">${esc(r.split)}</span><span class="q">${esc(r.question)}</span>
+     <div class="a">→ ${esc(r.answer)}</div></div>`).join("") : `<div class="empty">No misses.</div>`;
+}
+
+// ---------- ablation ----------
+const ABL_COLS = [["recall_at_1", "Recall@1"], ["recall_at_k", "Recall@k"], ["evidence_mrr", "Evid. MRR"], ["answer_correctness", "Correct"], ["correctness_paraphrased", "Paraphr."], ["answered_accuracy", "Acc. when answering"],
+  ["citation_precision", "Cit. prec."], ["faithfulness", "Faithful"], ["refusal_accuracy", "Refusal acc."], ["contradiction_detection", "Contradictions"]];
+async function loadAblation() {
+  try { state.ablation = await api("/api/ablation"); } catch (e) { $("#chart").innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  $("#metricseg").innerHTML = [["answer_correctness", "Correctness"], ["recall_at_1", "Recall@1"], ["evidence_mrr", "Evidence MRR"], ["citation_precision", "Citation precision"], ["refusal_accuracy", "Refusal acc."]]
+    .map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="${k === state.metric}">${l}</button>`).join("");
+  $("#regimeseg").innerHTML = [["rows", "Top-5 (default)"], ["stress_top1", "Top-1 stress"]]
+    .map(([k, l]) => `<button type="button" data-r="${k}" aria-pressed="${k === state.regime}">${l}</button>`).join("");
+  $("#metricseg").onclick = e => { const b = e.target.closest("button"); if (b) { state.metric = b.dataset.m; loadAblationChart(); } };
+  $("#regimeseg").onclick = e => { const b = e.target.closest("button"); if (b) { state.regime = b.dataset.r; loadAblationChart(); } };
+  const table = (rows, split) => `<table><thead><tr><th>Configuration</th><th>Chunks</th>${ABL_COLS.map(([, l]) => `<th>${l}</th>`).join("")}<th>p50 ms</th></tr></thead><tbody>
+    ${rows.map(r => `<tr class="${r.name.includes("(default)") ? "hl" : ""}"><td>${esc(r.name)}</td><td>${r.chunks}</td>${ABL_COLS.map(([k]) => `<td>${fmt(r[split][k])}</td>`).join("")}<td>${fmt(r[split].latency_ms_p50, 2)}</td></tr>`).join("")}</tbody></table>`;
+  $("#abl-all").innerHTML = table(state.ablation.rows, "all");
+  $("#abl-test").innerHTML = table(state.ablation.rows, "test");
+  $("#abl-stress").innerHTML = table(state.ablation.stress_top1, "all");
+  loadAblationChart();
+}
+function loadAblationChart() {
+  document.querySelectorAll("#metricseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === state.metric));
+  document.querySelectorAll("#regimeseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === state.regime));
+  const rows = state.ablation[state.regime], vals = rows.map(r => r.all[state.metric] ?? 0);
+  // Dot plot on an axis zoomed to the data range (dots, not bars, so a non-zero axis start does not exaggerate length).
+  const lo = Math.max(0, Math.floor((Math.min(...vals) - 0.05) * 20) / 20), hi = 1;
+  $("#chart").innerHTML = `<div class="chart">${rows.map((r, i) => `<div class="name">${esc(r.name)}</div>
+    <div class="track" data-i="${i}"><div class="dot" style="left:${((vals[i] - lo) / (hi - lo)) * 100}%"></div></div><div class="val">${fmt(vals[i])}</div>`).join("")}</div>
+    <div class="axis"><div></div><div><span>${lo.toFixed(2)}</span><span>${((lo + hi) / 2).toFixed(3)}</span><span>1.00</span></div><div></div></div>`;
+  const tip = $("#tip");
+  $("#chart").onmousemove = e => {
+    const tr = e.target.closest(".track"); if (!tr) { tip.style.display = "none"; return; }
+    const r = rows[+tr.dataset.i];
+    tip.innerHTML = `<b>${esc(r.name)}</b><br>${esc(state.metric)} = ${fmt(r.all[state.metric])} (test ${fmt(r.test[state.metric])})<br>${r.chunks} chunks`;
+    tip.style.display = "block"; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 14 + "px";
+  };
+  $("#chart").onmouseleave = () => tip.style.display = "none";
+}
+
+// ---------- corpus ----------
+async function loadCorpus() {
+  const { documents } = await api("/api/corpus");
+  const user = documents.filter(d => d.user).length;
+  $("#corpussub").textContent = `${documents.length} documents (${documents.length - user} built-in, ${user} added by you) · ${documents.reduce((a, d) => a + d.chunks, 0)} chunks`;
+  $("#docs").innerHTML = documents.map(d => `<div class="doc-row" title="${esc(d.doc_id)}"><span class="t">${esc(d.title)}</span><span class="d">${esc(d.date || (d.user ? "yours" : ""))}</span>
+    ${d.user ? `<button type="button" data-del="${esc(d.doc_id.slice(5))}">remove</button>` : ""}</div>`).join("");
+  $("#docs").onclick = async e => {
+    const b = e.target.closest("button[data-del]"); if (!b) return;
+    await api("/api/documents/" + encodeURIComponent(b.dataset.del), { method: "DELETE" }); loadCorpus(); engineInfo();
+  };
+}
+$("#addform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("#addmsg"); msg.className = "msg"; msg.textContent = "Indexing…";
+  try {
+    const r = await api("/api/documents", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: $("#doctitle").value, text: $("#doctext").value }) });
+    msg.textContent = `Added ${r.doc_id} (${r.chunks} chunks). Ask about it now.`;
+    $("#doctitle").value = ""; $("#doctext").value = ""; loadCorpus(); engineInfo();
+  } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
+});
+
+async function engineInfo() {
+  const c = await api("/api/config");
+  $("#engineinfo").textContent = `${c.documents} docs · ${c.chunks} chunks · chunk ${c.settings.chunk_size}w`;
+  $("#llmwrap").hidden = !c.llm_available;
+}
+
+// ---------- live eval + reset ----------
+async function loadRuns() {
+  const { runs } = await api("/api/eval/runs");
+  $("#runs").innerHTML = runs.length ? `<table class="runs"><thead><tr><th>Run</th><th>Finished (UTC)</th><th>Seconds</th><th>Correct</th><th>Correctness</th><th>Results sha256</th><th>Matches recorded</th></tr></thead><tbody>
+    ${runs.slice().reverse().map(r => `<tr><td>#${r.id}</td><td>${esc(r.finished_at.replace("T", " ").replace("Z", ""))}</td><td>${fmt(r.seconds, 2)}</td><td>${r.correct}/${r.questions}</td>
+      <td>${fmt(r.metrics.answer_correctness)}</td><td>${esc(r.results_sha256.slice(0, 16))}…</td><td class="${r.matches_recorded ? "ok" : "bad"}">${r.matches_recorded ? "✓ identical" : "✗ differs"}</td></tr>`).join("")}</tbody></table>`
+    : `<div class="msg">No runs yet.</div>`;
+}
+$("#runeval").addEventListener("click", async () => {
+  const b = $("#runeval"), msg = $("#evalmsg");
+  b.disabled = true; msg.className = "msg"; msg.textContent = "Running every golden question…";
+  await new Promise(r => setTimeout(r, 40)); // let the message paint before the CPU-bound run
+  try {
+    const r = await api("/api/eval", { method: "POST" });
+    msg.textContent = `Run #${r.id}: ${r.correct}/${r.questions} correct in ${fmt(r.seconds, 2)} s — results hash ${r.matches_recorded ? "identical to" : "DIFFERENT from"} the recorded scorecard.`;
+    await loadRuns();
+  } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
+  finally { b.disabled = false; }
+});
+$("#resetform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("#resetmsg");
+  try {
+    const r = await api("/api/reset", { method: "POST" });
+    msg.className = "msg"; msg.textContent = `Removed ${r.removed_documents} document(s)${r.cleared_eval_runs ? " and the eval-run history" : ""}.`;
+    loadCorpus(); engineInfo();
+  } catch (err) { msg.className = "msg err"; msg.textContent = err.message; }
+});
+
+// ---------- browser (Pyodide) mode ----------
+let py = null, web = null;
+function syncFS(populate) {
+  return new Promise((resolve, reject) => py.FS.syncfs(populate, err => err ? reject(err) : resolve()));
+}
+async function staticApi(path, opts) {
+  const out = JSON.parse(web.handle(opts.method || "GET", path, opts.body || null));
+  if (out.write) await syncFS(false); // persist user docs / eval runs to IndexedDB after every write
+  if (out.status >= 400) {
+    const d = out.body && out.body.detail;
+    throw new Error(typeof d === "string" ? d : JSON.stringify(d));
+  }
+  return out.body;
+}
+function withTimeout(promise, ms, what) {
+  return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(what + " timed out")), ms))]);
+}
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src; s.onload = resolve; s.onerror = () => reject(new Error("could not download " + src));
+    document.head.appendChild(s);
+  });
+}
+const BOOT_STEPS = [["engine", "Downloading the Python engine (Pyodide)"], ["bundle", "Loading GroundTruth code, corpus and golden set"],
+  ["storage", "Opening browser storage (IndexedDB)"], ["index", "Building the search index"], ["ready", "Ready"]];
+function bootStep(key, state, detail = "") {
+  const li = $(`#bootsteps li[data-k="${key}"]`);
+  li.className = state; if (detail) li.querySelector(".detail").textContent = detail;
+}
+async function bootStatic() {
+  const cfg = window.GT_STATIC;
+  $("#boot").hidden = false; $("#staticbanner").hidden = false;
+  $("#bootsteps").innerHTML = BOOT_STEPS.map(([k, l]) => `<li data-k="${k}"><span class="ic"></span><span>${l}</span><span class="detail"></span></li>`).join("");
+  let current = "engine";
+  try {
+    const t0 = performance.now();
+    bootStep("engine", "active");
+    await withTimeout(loadScript(cfg.pyodide + "pyodide.js"), 45000, "Downloading pyodide.js");
+    py = await withTimeout(loadPyodide({ indexURL: cfg.pyodide }), 120000, "Starting Pyodide");
+    bootStep("engine", "done", ((performance.now() - t0) / 1000).toFixed(1) + " s");
+    current = "bundle"; bootStep("bundle", "active");
+    const res = await withTimeout(fetch(cfg.bundle), 45000, "Downloading the GroundTruth bundle");
+    if (!res.ok) throw new Error(`could not download ${cfg.bundle} (HTTP ${res.status})`);
+    const buf = await res.arrayBuffer();
+    py.unpackArchive(buf, "zip", { extractDir: "/home/pyodide/gt" });
+    bootStep("bundle", "done", Math.round(buf.byteLength / 1024) + " KB");
+    current = "storage"; bootStep("storage", "active");
+    py.FS.mkdirTree("/gtstate");
+    py.FS.mount(py.FS.filesystems.IDBFS, {}, "/gtstate");
+    await syncFS(true);
+    bootStep("storage", "done");
+    current = "index"; bootStep("index", "active");
+    await new Promise(r => setTimeout(r, 20));
+    py.runPython("import sys\nif '/home/pyodide/gt' not in sys.path: sys.path.insert(0, '/home/pyodide/gt')");
+    web = py.pyimport("web");
+    const health = JSON.parse(web.init("/gtstate"));
+    bootStep("index", "done", health.chunks + " chunks");
+    bootStep("ready", "done", "build " + cfg.build);
+    setTimeout(() => { $("#boot").hidden = true; }, 250);
+    return true;
+  } catch (err) {
+    bootStep(current, "fail");
+    console.warn("GroundTruth failed to start:", err);
+    $("#booterr").innerHTML = `<div class="err"><b>The in-browser engine could not start.</b><br>${esc(err.message || String(err))}.<br>
+      The Python runtime is loaded from cdn.jsdelivr.net; check your connection or any content blocker, then retry.<br>
+      <button class="btn ghost" type="button" onclick="location.reload()">Retry</button></div>`;
+    return false;
+  }
+}
+
+// ---------- boot ----------
+function start() {
+  engineInfo();
+  const hash = location.hash.slice(1);
+  if (hash.startsWith("ask?q=")) { $("#q").value = decodeURIComponent(hash.slice(6)); ask(); }
+  else if (["scorecard", "ablation", "corpus"].includes(hash)) show(hash);
+}
+if (window.GT_STATIC) bootStatic().then(ok => { if (ok) start(); });
+else start();
+</script>
+</body>
+</html>
