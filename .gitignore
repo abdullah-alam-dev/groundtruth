@@ -7,3 +7,4 @@ user_docs/
 *.tmp
 .gt_runtime/
 _site/
+e2e-shots/
